@@ -2,602 +2,353 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Baumanhänger – Christian Ulbricht Sammlungskatalog</title>
-  <!-- Google Fonts: Manrope -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Baumanh&auml;nger &ndash; Christian Ulbricht Sammlung</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Google Identity Services -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    /* =========================================
-       DESIGN TOKENS & RESET
-       ========================================= */
     :root {
       --bg: #ffffff;
-      --bg-subtle: #f7f7f6;
-      --bg-card: #ffffff;
-      --border: #e6e6e3;
-      --border-strong: #cfcfc9;
-      --text: #141414;
-      --text-muted: #666662;
+      --surface: #ffffff;
+      --surface-subtle: #f6f6f7;
+      --ink: #121316;
+      --ink-muted: #5a5f6b;
+      --border: #e4e6ea;
       --accent: #b3122b;
-      --accent-hover: #910e22;
-      --accent-soft: #fdf0f2;
-      --green: #1f4d3a;
-      --green-soft: #edf4f0;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --accent-hover: #960e23;
+      --accent-soft: rgba(179, 18, 43, 0.08);
+      --pine: #1f4d3a;
+      --pine-soft: rgba(31, 77, 58, 0.10);
       --radius: 16px;
-      --radius-sm: 10px;
-      --radius-pill: 999px;
-      --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --shadow: 0 12px 32px rgba(18, 19, 22, 0.10);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111111;
-        --bg-subtle: #1a1a1a;
-        --bg-card: #181818;
-        --border: #2a2a28;
-        --border-strong: #3d3d3a;
-        --text: #f4f4f2;
-        --text-muted: #a0a09a;
-        --accent: #d92643;
-        --accent-hover: #b3122b;
-        --accent-soft: #2c1418;
-        --green: #3c8a69;
-        --green-soft: #16261f;
-        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+        --bg: #0f1114;
+        --surface: #171a1f;
+        --surface-subtle: #1f232a;
+        --ink: #f3f4f6;
+        --ink-muted: #a1a7b3;
+        --border: #2a2f38;
+        --accent: #d42642;
+        --accent-hover: #e03a55;
+        --accent-soft: rgba(212, 38, 66, 0.16);
+        --pine: #3b8a68;
+        --pine-soft: rgba(59, 138, 104, 0.18);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       }
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      font-family: var(--font);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
     }
 
     button, input, select, textarea {
-      font-family: var(--font);
-      font-size: 16px; /* Verhindert Auto-Zoom auf iPhone */
-      color: inherit;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
-    }
+    button { cursor: pointer; }
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* Fokus-Zustände für Barrierefreiheit */
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 3px;
-    }
-
-    /* =========================================
-       LAYOUT & HEADER
-       ========================================= */
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .demo-banner {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-    }
-
-    .demo-banner button {
-      background: var(--accent);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 700;
-      min-height: 32px;
-    }
-
-    header.app-header {
+    .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 0;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
     }
 
     .header-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0 8px;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
-    .brand {
+    .brand-block {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+      flex: 1 1 160px;
     }
 
     .brand-title {
+      margin: 0;
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .badge-readonly {
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
+    .demo-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
       white-space: nowrap;
     }
 
     .header-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .user-chip {
-      display: none;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
+      gap: 6px;
+      min-height: 44px;
+      max-width: 220px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      padding: 4px 10px 4px 12px;
-      border-radius: var(--radius-pill);
-    }
-
-    @media (min-width: 768px) {
-      .user-chip {
-        display: flex;
-      }
-    }
-
-    .user-chip button {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text);
-      text-decoration: underline;
-      padding: 4px;
+    }
+
+    .user-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-pill);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text);
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
-      transition: background 0.15s, border-color 0.15s;
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
     }
 
-    .icon-btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border-strong);
-    }
+    .icon-btn:hover { background: var(--surface-subtle); }
 
-    .icon-btn.spinning svg {
-      animation: spin 0.9s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .btn-primary {
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: none;
       background: var(--accent);
       color: #ffffff;
-      font-weight: 700;
       font-size: 14px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: var(--radius-pill);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .primary-btn:hover { background: var(--accent-hover); }
+
+    .secondary-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background 0.15s, transform 0.1s;
-      white-space: nowrap;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: var(--bg-subtle);
-      color: var(--text);
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      font-weight: 600;
+      background: var(--surface);
       font-size: 14px;
+      font-weight: 600;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
       min-height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.15s, border-color 0.15s;
+      padding: 0 14px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 15px;
+      font-weight: 700;
       white-space: nowrap;
     }
 
-    .btn-secondary:hover {
-      background: var(--border);
+    .tab-btn.active { color: var(--ink); }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--accent);
     }
 
-    .btn-green {
-      background: var(--green);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: var(--radius-pill);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px calc(64px + env(safe-area-inset-bottom, 0px));
     }
 
-    .btn-add-header .label-desktop {
-      display: none;
-    }
-
-    @media (min-width: 640px) {
-      .btn-add-header .label-desktop {
-        display: inline;
-      }
-    }
-
-    @media (max-width: 639px) {
-      .btn-add-header {
-        width: 44px;
-        padding: 0;
-      }
-    }
-
-    /* Navigation Tabs */
-    .nav-row {
+    .banner {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 10px;
-    }
-    .nav-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-    }
-
-    .tab-btn {
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: background 0.15s, color 0.15s;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-      background: var(--bg-subtle);
-    }
-
-    .tab-btn.active {
-      color: var(--text);
-      background: var(--bg-subtle);
-      box-shadow: inset 0 0 0 1px var(--border-strong);
-    }
-
-    .tab-count {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--bg);
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
+      padding: 14px 16px;
+      border-radius: var(--radius);
       border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      margin-bottom: 16px;
     }
 
-    /* =========================================
-       MAIN CONTENT & TOOLBAR
-       ========================================= */
-    main {
-      padding: 20px 0 64px;
+    .banner-error {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .kpi-strip {
-        gap: 14px;
-      }
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .kpi-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      padding: 16px;
       border-radius: var(--radius);
-      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
 
     .kpi-label {
-      font-size: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
       font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 2px;
     }
 
     .kpi-value {
-      font-size: 20px;
+      margin-top: 4px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    @media (min-width: 640px) {
-      .kpi-value {
-        font-size: 24px;
-      }
+      color: var(--pine);
     }
 
     .toolbar {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-input, .select-input, .text-input, .textarea-input {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .search-input { flex: 1 1 220px; }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 18px;
     }
 
-    @media (min-width: 768px) {
-      .toolbar-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      max-width: 460px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-box input {
-      width: 100%;
-      min-height: 44px;
-      padding: 0 14px 0 42px;
-      border-radius: var(--radius-pill);
+    .chip {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
-      transition: border-color 0.15s;
-    }
-
-    .search-box input:focus {
-      outline: none;
-      border-color: var(--text);
-    }
-
-    .toolbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 768px) {
-      .toolbar-controls {
-        margin-top: 0;
-      }
-    }
-
-    .select-control {
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: var(--surface);
       font-size: 14px;
       font-weight: 600;
-      flex: 1;
-    }
-
-    .view-toggle {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 2px;
-      background: var(--bg-subtle);
-    }
-
-    .view-toggle button {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-pill);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-    }
-
-    .view-toggle button.active {
-      background: var(--bg-card);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .chip-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .chip-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      min-height: 38px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s;
+      color: var(--ink-muted);
     }
 
     .chip.active {
-      background: var(--text);
+      background: var(--ink);
       color: var(--bg);
-      border-color: var(--text);
+      border-color: var(--ink);
     }
 
-    .chip .count {
-      opacity: 0.7;
-      font-size: 12px;
-    }
-
-    /* =========================================
-       GRID & LIST VIEWS
-       ========================================= */
-    .grid {
+    .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    @media (min-width: 640px) {
-      .grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
+    @media (min-width: 900px) {
+      .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     }
 
-    @media (min-width: 1024px) {
-      .grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    @media (min-width: 1280px) {
-      .grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
+    @media (min-width: 1200px) {
+      .catalog-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      position: relative;
       border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
       text-align: left;
     }
 
-    .card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-
     .card-media {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background: var(--bg-subtle);
-      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .card-media img {
@@ -607,2441 +358,1330 @@
       display: block;
     }
 
-    .badge-qty {
+    .qty-badge {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ink);
       color: var(--bg);
       font-size: 12px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-sm);
     }
 
-    .badge-tree {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--green);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .card-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .card-meta { font-size: 13px; color: var(--ink-muted); }
+    .card-price { font-size: 15px; font-weight: 700; color: var(--pine); margin-top: auto; }
 
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-    }
-
-    .card-cat {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
-      margin: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: auto;
-      padding-top: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .card-price {
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    /* Listenansicht */
-    .list-view {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .list-view { display: flex; flex-direction: column; gap: 10px; }
     .list-row {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
+      padding: 12px;
       border-radius: var(--radius);
-      background: var(--bg-card);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      text-align: left;
-      width: 100%;
-    }
-
-    .list-row:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
 
     .list-thumb {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .list-thumb img {
-      width: 100%;
-      height: 100%;
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
       object-fit: cover;
-    }
-
-    .list-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .list-title {
-      font-size: 15px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .list-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .list-right {
-      text-align: right;
+      background: var(--surface-subtle);
       flex-shrink: 0;
     }
 
-    .list-price {
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .bar-row { margin-bottom: 12px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+    .bar-track { height: 10px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--pine); border-radius: 999px; }
 
-    .list-qty {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .series-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 999px; }
+    .dot-owned { background: var(--pine); }
+    .dot-wish { background: var(--border); border: 1px dashed var(--ink-muted); }
 
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 56px 20px;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-    }
-
-    .empty-state h3 {
-      margin: 12px 0 6px;
-      color: var(--text);
-      font-size: 18px;
-    }
-
-    /* =========================================
-       DISCOVER (ENTDECKEN)
-       ========================================= */
-    .discover-panel {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-
-    .discover-form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .discover-form {
-        flex-direction: row;
-        align-items: center;
-      }
-    }
-
-    .discover-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .discover-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .discover-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .discover-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .discover-card h4 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .discover-reason {
-      font-size: 13px;
-      color: var(--text-muted);
-      flex: 1;
-    }
-
-    .discover-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .discover-link:hover {
-      text-decoration: underline;
-    }
-
-    /* =========================================
-       STATISTIK
-       ========================================= */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    @media (min-width: 768px) {
-      .stats-grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    .chart-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    @media (min-width: 900px) {
-      .chart-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .chart-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .chart-card h3 {
-      margin: 0 0 16px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .bar-row {
-      margin-bottom: 12px;
-    }
-
-    .bar-label-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .bar-track {
-      height: 10px;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--green);
-      border-radius: var(--radius-pill);
-      transition: width 0.35s ease;
-    }
-
-    .bar-fill.red {
-      background: var(--accent);
-    }
-
-    .series-progress-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .series-progress-row:last-child {
-      border-bottom: none;
-    }
-
-    .series-dots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .dot.wish {
-      background: transparent;
-      border: 2px solid var(--accent);
-      opacity: 0.65;
-    }
-
-    /* =========================================
-       MODALS (Vollbild auf Handy, zentriert auf Laptop)
-       ========================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-
-    .modal-backdrop.open {
+      z-index: 80;
+      background: rgba(18, 19, 22, 0.55);
       display: flex;
+      align-items: stretch;
+      justify-content: center;
     }
 
     @media (min-width: 768px) {
-      .modal-backdrop {
-        padding: 24px;
-      }
+      .modal-backdrop { align-items: center; padding: 24px; }
     }
 
-    .modal {
-      background: var(--bg);
+    .modal-panel {
       width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      background: var(--bg);
+      overflow-y: auto;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
     }
 
     @media (min-width: 768px) {
-      .modal {
+      .modal-panel {
         max-width: 680px;
         height: auto;
         max-height: 90vh;
         border-radius: var(--radius);
         border: 1px solid var(--border);
-        box-shadow: var(--shadow-md);
-      }
-      .modal.wide {
-        max-width: 860px;
+        box-shadow: var(--shadow);
+        padding: 24px;
       }
     }
 
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 600px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    .modal-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0;
-    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
 
-    .modal-body {
-      padding: 20px;
-      overflow-y: auto;
-      flex: 1;
-    }
+    .hidden { display: none !important; }
+    .muted { color: var(--ink-muted); }
+    .small { font-size: 13px; }
+    .danger-text { color: var(--accent); font-weight: 700; }
 
-    .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-      flex-shrink: 0;
-      background: var(--bg);
-    }
-
-    /* Form Elements */
-    .form-grid {
+    .discover-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
     }
 
-    @media (min-width: 640px) {
-      .form-grid.cols-2 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .field input[type="text"],
-    .field input[type="number"],
-    .field input[type="date"],
-    .field input[type="password"],
-    .field input[type="url"],
-    .field select,
-    .field textarea {
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      width: 100%;
-    }
-
-    .field textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
-
-    .field-hint {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .segmented button {
-      min-height: 40px;
-      border-radius: var(--radius-pill);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .segmented button.active {
-      background: var(--bg-card);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      cursor: pointer;
-    }
-
-    .toggle-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--accent);
-    }
-
-    .photo-picker {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: var(--bg-subtle);
+    .discover-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .photo-preview-box {
-      width: 100%;
-      max-height: 260px;
-      aspect-ratio: 4 / 3;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .photo-preview-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .photo-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .alert-box {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .alert-box.warn {
-      background: #fff8e6;
-      color: #8a5a00;
-      border-color: #f3d285;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .alert-box.warn {
-        background: #2b2210;
-        color: #f5c96b;
-        border-color: #5c4617;
-      }
-    }
-
-    .alert-box.error {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .alert-box.ok {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: var(--green);
-    }
-
-    /* Detail View */
-    .detail-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 768px) {
-      .detail-layout {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .detail-img-wrap {
-      aspect-ratio: 1 / 1;
-      border-radius: var(--radius);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .detail-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .detail-specs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .spec-item {
-      background: var(--bg-subtle);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-    }
-
-    .spec-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      letter-spacing: 0.03em;
-    }
-
-    .spec-val {
-      font-size: 14px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* Toast */
-    .toast-container {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 200;
+      padding: 16px;
+      background: var(--surface);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-      width: calc(100% - 32px);
-      max-width: 420px;
-    }
-
-    .toast {
-      background: var(--text);
-      color: var(--bg);
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      text-align: center;
-      pointer-events: auto;
-    }
-
-    .toast.error {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .hidden {
-      display: none !important;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
-
-  <!-- Demo-Hinweisbanner -->
-  <div id="demoBanner" class="demo-banner hidden">
-    <span>Beispieldaten – werden nicht gespeichert</span>
-    <button type="button" id="btnExitDemoToSettings">Google-Konto einrichten</button>
-  </div>
-
-  <!-- App Header -->
   <header class="app-header">
-    <div class="container">
+    <div class="header-inner">
       <div class="header-top">
-        <div class="brand">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2v3" />
-            <circle cx="12" cy="14" r="7" />
-            <path d="M9.5 7.5 12 6l2.5 1.5" />
-          </svg>
-          <h1 class="brand-title">Baumanhänger</h1>
-          <span id="readonlyBadge" class="badge-readonly hidden">Nur-Lesen</span>
+        <div class="brand-block">
+          <h1 class="brand-title">Baumanh&auml;nger</h1>
+          <span id="demoPill" class="demo-pill hidden">Beispieldaten &ndash; werden nicht gespeichert</span>
         </div>
-
         <div class="header-actions">
-          <div id="userChip" class="user-chip">
+          <div id="userChip" class="user-chip hidden">
             <span id="userLabel"></span>
-            <button type="button" id="btnSignOut">Abmelden</button>
           </div>
-          <button type="button" id="btnRefresh" class="icon-btn" title="Aktualisieren" aria-label="Aktualisieren">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-              <path d="M21 3v5h-5" />
-            </svg>
+          <button id="authBtn" class="secondary-btn" type="button">Anmelden</button>
+          <button id="refreshBtn" class="icon-btn" type="button" title="Aktualisieren" aria-label="Aktualisieren">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           </button>
-          <button type="button" id="btnOpenSettings" class="icon-btn" title="Einstellungen" aria-label="Einstellungen">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
+          <button id="settingsBtn" class="icon-btn" type="button" title="Einstellungen" aria-label="Einstellungen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
-          <button type="button" id="btnAdd" class="btn-primary btn-add-header" aria-label="Anhänger erfassen">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-            <span class="label-desktop">Anhänger erfassen</span>
+          <button id="addBtn" class="primary-btn" type="button" aria-label="Anh&auml;nger erfassen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="add-label">Anh&auml;nger erfassen</span>
           </button>
         </div>
       </div>
 
-      <div class="nav-row">
-        <nav class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="sammlung" role="tab">
-            Sammlung <span id="countSammlung" class="tab-count">0</span>
-          </button>
-          <button type="button" class="tab-btn" data-tab="wunsch" role="tab">
-            Wunschliste <span id="countWunsch" class="tab-count">0</span>
-          </button>
-          <button type="button" class="tab-btn" data-tab="entdecken" role="tab">
-            Entdecken
-          </button>
-          <button type="button" class="tab-btn" data-tab="statistik" role="tab">
-            Statistik
-          </button>
-        </nav>
-      </div>
+      <nav class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-tab="sammlung" type="button">Sammlung</button>
+        <button class="tab-btn" data-tab="wunsch" type="button">Wunschliste</button>
+        <button class="tab-btn" data-tab="entdecken" type="button">Entdecken</button>
+        <button class="tab-btn" data-tab="statistik" type="button">Statistik</button>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Status-/Fehlerbanner -->
-    <div id="globalAlert" class="alert-box error hidden"></div>
+  <main class="main-container">
+    <div id="statusBanner" class="banner hidden"></div>
 
-    <!-- ANSICHT: SAMMLUNG & WUNSCHLISTE -->
     <section id="viewCatalog">
-      <div class="kpi-strip">
-        <div class="kpi-card">
-          <div class="kpi-label">Motive</div>
-          <div class="kpi-value" id="kpiMotive">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Stück gesamt</div>
-          <div class="kpi-value" id="kpiStueck">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label" id="kpiPreisLabel">Kaufpreis gesamt</div>
-          <div class="kpi-value" id="kpiPreis">0,00 €</div>
-        </div>
-      </div>
+      <div id="kpiStrip" class="kpi-strip"></div>
 
       <div class="toolbar">
-        <div class="toolbar-row">
-          <div class="search-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <input type="text" id="searchInput" placeholder="Suche nach Name, Serie, Artikelnummer, Ort …" />
-          </div>
-          <div class="toolbar-controls">
-            <select id="sortSelect" class="select-control" aria-label="Sortierung">
-              <option value="recent">Zuletzt hinzugefügt</option>
-              <option value="name">Name A–Z</option>
-              <option value="price_desc">Preis absteigend</option>
-              <option value="price_asc">Preis aufsteigend</option>
-              <option value="year">Erscheinungsjahr</option>
-            </select>
-            <div class="view-toggle" role="group" aria-label="Ansicht">
-              <button type="button" id="btnViewGrid" class="active" title="Rasteransicht">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="7" height="7" rx="1" />
-                  <rect x="14" y="3" width="7" height="7" rx="1" />
-                  <rect x="14" y="14" width="7" height="7" rx="1" />
-                  <rect x="3" y="14" width="7" height="7" rx="1" />
-                </svg>
-              </button>
-              <button type="button" id="btnViewList" title="Listenansicht">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="8" y1="6" x2="21" y2="6" />
-                  <line x1="8" y1="12" x2="21" y2="12" />
-                  <line x1="8" y1="18" x2="21" y2="18" />
-                  <line x1="3" y1="6" x2="3.01" y2="6" />
-                  <line x1="3" y1="12" x2="3.01" y2="12" />
-                  <line x1="3" y1="18" x2="3.01" y2="18" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div id="categoryChips" class="chip-row"></div>
+        <input id="searchInput" class="search-input" type="search" placeholder="Suche nach Name, Serie, Artikelnr., Ort, Notizen&hellip;" />
+        <select id="sortSelect" class="select-input">
+          <option value="newest">Zuletzt hinzugef&uuml;gt</option>
+          <option value="name_asc">Name A&ndash;Z</option>
+          <option value="price_desc">Preis absteigend</option>
+          <option value="price_asc">Preis aufsteigend</option>
+          <option value="year_desc">Erscheinungsjahr</option>
+        </select>
+        <button id="viewToggleBtn" class="icon-btn" type="button">Liste</button>
+        <button id="exportCsvBtn" class="icon-btn" type="button">CSV</button>
       </div>
 
+      <div id="categoryChips" class="chips-row"></div>
       <div id="catalogContainer"></div>
     </section>
 
-    <!-- ANSICHT: ENTDECKEN -->
     <section id="viewDiscover" class="hidden">
-      <div class="discover-panel">
-        <h2 style="margin:0 0 6px; font-size:20px;">Was fehlt mir noch?</h2>
-        <p style="margin:0; font-size:14px; color:var(--text-muted);">
-          Durchsucht <strong>christian-ulbricht.de</strong> und deutsche Fachhändler per Gemini mit Google-Suche. Bereits vorhandene und gewünschte Anhänger werden automatisch ausgeschlossen.
-        </p>
-        <div class="discover-form">
-          <select id="discoverFocus" class="select-control" style="max-width:260px;">
-            <option value="all">Alle Motive</option>
-            <option value="new">Nur Neuheiten</option>
-            <option value="series">Serie ergänzen …</option>
-          </select>
-          <input type="text" id="discoverSeriesInput" list="seriesList" placeholder="Welche Serie?" class="hidden" style="min-height:44px; padding:0 12px; border-radius:var(--radius-pill); border:1px solid var(--border-strong); background:var(--bg-card); max-width:240px;" />
-          <button type="button" id="btnSearchDiscover" class="btn-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            Vorschläge suchen
-          </button>
+      <div class="banner">
+        <div>
+          <strong>Was fehlt mir noch?</strong>
+          <div class="small muted">Sucht per Gemini &amp; Google-Suche nach aktuell erh&auml;ltlichen Christian-Ulbricht-Anh&auml;ngern.</div>
         </div>
+        <button id="discoverSearchBtn" class="primary-btn" type="button">Vorschl&auml;ge suchen</button>
       </div>
-      <div id="discoverStatus"></div>
+
+      <div class="toolbar">
+        <select id="discoverFocus" class="select-input">
+          <option value="all">Alle Motive</option>
+          <option value="new">Nur Neuheiten</option>
+          <option value="series">Serie erg&auml;nzen&hellip;</option>
+        </select>
+        <select id="discoverCategory" class="select-input">
+          <option value="">Alle Kategorien</option>
+        </select>
+        <input id="discoverQuery" class="search-input" type="search" placeholder="Kategorie oder Serie suchen / eingrenzen&hellip;" />
+      </div>
+
       <div id="discoverResults" class="discover-grid"></div>
     </section>
 
-    <!-- ANSICHT: STATISTIK -->
     <section id="viewStats" class="hidden">
-      <div class="stats-grid" id="statsKpis"></div>
-      <div class="chart-grid">
-        <div class="chart-card">
-          <h3>Stück nach Kategorie</h3>
-          <div id="chartCategories"></div>
+      <div id="statsKpis" class="kpi-strip"></div>
+      <div class="form-grid form-grid-2">
+        <div class="kpi-card">
+          <h3>Nach Kategorie</h3>
+          <div id="statsByCategory"></div>
         </div>
-        <div class="chart-card">
+        <div class="kpi-card">
           <h3>Ausgaben pro Kaufjahr</h3>
-          <div id="chartYears"></div>
+          <div id="statsByYear"></div>
         </div>
-        <div class="chart-card">
-          <h3>Stück pro Aufbewahrungsort</h3>
-          <div id="chartLocations"></div>
+        <div class="kpi-card">
+          <h3>St&uuml;ck pro Aufbewahrungsort</h3>
+          <div id="statsByLocation"></div>
         </div>
-        <div class="chart-card">
+        <div class="kpi-card">
           <h3>Serien-Fortschritt</h3>
-          <p style="margin:-8px 0 12px; font-size:12px; color:var(--text-muted);">
-            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:4px;"></span>Besessen
-            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);margin:0 4px 0 12px;"></span>Gewünscht
-          </p>
-          <div id="chartSeries"></div>
+          <div id="statsBySeries"></div>
         </div>
-      </div>
-      <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:10px;">
-        <button type="button" id="btnExportCsvCopy" class="btn-secondary">CSV kopieren</button>
-        <button type="button" id="btnExportCsvDownload" class="btn-secondary">CSV herunterladen</button>
       </div>
     </section>
   </main>
 
-  <!-- Datalists für Autovervollständigung -->
-  <datalist id="seriesList"></datalist>
-  <datalist id="locationList"></datalist>
-
-  <!-- MODAL: DETAILANSICHT -->
-  <div id="modalDetail" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal wide">
-      <div class="modal-header">
-        <h2 class="modal-title" id="detailTitle">Details</h2>
-        <button type="button" class="icon-btn" data-close-modal="modalDetail" aria-label="Schließen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body" id="detailBody"></div>
-      <div class="modal-footer" id="detailFooter"></div>
-    </div>
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div id="modalPanel" class="modal-panel"></div>
   </div>
-
-  <!-- MODAL: ERFASSEN / BEARBEITEN -->
-  <div id="modalForm" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 class="modal-title" id="formModalTitle">Anhänger erfassen</h2>
-        <button type="button" class="icon-btn" data-close-modal="modalForm" aria-label="Schließen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <form id="itemForm" class="modal-body" novalidate>
-        <input type="hidden" id="f_id" />
-        <input type="hidden" id="f_foto_id" />
-
-        <div class="segmented" style="margin-bottom:16px;">
-          <button type="button" id="segSammlung" class="active">In meiner Sammlung</button>
-          <button type="button" id="segWunsch">Auf der Wunschliste</button>
-        </div>
-
-        <!-- Foto & KI-Erkennung -->
-        <div class="photo-picker">
-          <div class="photo-preview-box" id="photoPreviewBox">
-            <span class="field-hint">Noch kein Foto ausgewählt</span>
-          </div>
-          <div class="photo-actions">
-            <label class="btn-secondary" style="cursor:pointer;">
-              Foto aufnehmen
-              <input type="file" id="inputCamera" accept="image/*" capture="environment" class="hidden" />
-            </label>
-            <label class="btn-secondary" style="cursor:pointer;">
-              Aus Galerie wählen
-              <input type="file" id="inputGallery" accept="image/*" class="hidden" />
-            </label>
-            <button type="button" id="btnRemovePhoto" class="btn-secondary hidden">Foto entfernen</button>
-          </div>
-          <div id="aiPhotoStatus" class="hidden"></div>
-        </div>
-
-        <div id="duplicateWarn" class="alert-box warn hidden"></div>
-
-        <div class="form-grid cols-2">
-          <div class="field" style="grid-column: 1 / -1;">
-            <label for="f_name">Name *</label>
-            <input type="text" id="f_name" required placeholder="z. B. Engel mit Trompete" />
-          </div>
-
-          <div class="field">
-            <label for="f_kategorie">Kategorie *</label>
-            <select id="f_kategorie" required></select>
-          </div>
-
-          <div class="field">
-            <label for="f_serie">Serie (optional)</label>
-            <input type="text" id="f_serie" list="seriesList" placeholder="z. B. Goldene Weihnacht" />
-          </div>
-
-          <div class="field">
-            <label for="f_artikelnummer">Artikelnummer</label>
-            <input type="text" id="f_artikelnummer" placeholder="z. B. 01 4020" />
-          </div>
-
-          <div class="field">
-            <label for="f_erscheinungsjahr">Erscheinungsjahr</label>
-            <input type="number" id="f_erscheinungsjahr" min="1900" max="2100" placeholder="z. B. 2024" />
-          </div>
-
-          <div class="field">
-            <label for="f_kaufpreis">Kaufpreis (€)</label>
-            <input type="number" id="f_kaufpreis" step="0.01" min="0" placeholder="0.00" />
-          </div>
-
-          <div class="field">
-            <label for="f_anzahl">Anzahl</label>
-            <input type="number" id="f_anzahl" min="1" value="1" />
-          </div>
-
-          <div class="field">
-            <label for="f_kaufdatum">Kaufdatum</label>
-            <input type="date" id="f_kaufdatum" />
-          </div>
-
-          <div class="field">
-            <label for="f_gekauft_bei">Gekauft bei</label>
-            <input type="text" id="f_gekauft_bei" placeholder="z. B. Weihnachtsmarkt Seiffen" />
-          </div>
-
-          <div class="field">
-            <label for="f_aufbewahrungsort">Aufbewahrungsort</label>
-            <input type="text" id="f_aufbewahrungsort" list="locationList" placeholder="z. B. Kiste 2" />
-          </div>
-
-          <div class="field">
-            <label for="f_zustand">Zustand</label>
-            <select id="f_zustand">
-              <option value="Neuwertig">Neuwertig</option>
-              <option value="Gut">Gut</option>
-              <option value="Gebraucht">Gebraucht</option>
-              <option value="Beschädigt">Beschädigt</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label class="toggle-row">
-              <input type="checkbox" id="f_ovp" />
-              <span>Originalverpackung (OVP) vorhanden</span>
-            </label>
-          </div>
-
-          <div class="field">
-            <label class="toggle-row">
-              <input type="checkbox" id="f_am_baum" />
-              <span>Dieses Jahr am Baum</span>
-            </label>
-          </div>
-
-          <div class="field" style="grid-column: 1 / -1;">
-            <label for="f_notizen">Notizen</label>
-            <textarea id="f_notizen" placeholder="Besonderheiten, Geschenk von …"></textarea>
-          </div>
-        </div>
-      </form>
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary" data-close-modal="modalForm">Abbrechen</button>
-        <button type="submit" form="itemForm" id="btnSaveItem" class="btn-primary">Speichern</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: EINSTELLUNGEN -->
-  <div id="modalSettings" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 class="modal-title">Einstellungen &amp; Google-Konto</h2>
-        <button type="button" class="icon-btn" data-close-modal="modalSettings" aria-label="Schließen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p style="margin-top:0; font-size:14px; color:var(--text-muted);">
-          Alle Daten werden direkt in deinem Google-Konto gespeichert. Diese Werte liegen nur lokal in deinem Browser (<code>localStorage</code>) und nicht im Quellcode.
-        </p>
-
-        <div class="form-grid" style="margin-bottom:18px;">
-          <div class="field">
-            <label for="cfg_clientId">OAuth-Client-ID</label>
-            <input type="text" id="cfg_clientId" placeholder="123456789-xxxx.apps.googleusercontent.com" />
-          </div>
-          <div class="field">
-            <label for="cfg_sheetId">Google-Tabelle (ID oder komplette URL)</label>
-            <input type="text" id="cfg_sheetId" placeholder="https://docs.google.com/spreadsheets/d/…" />
-          </div>
-          <div class="field">
-            <label for="cfg_folderId">Google-Drive-Ordner für Fotos (ID oder URL)</label>
-            <input type="text" id="cfg_folderId" placeholder="https://drive.google.com/drive/folders/…" />
-          </div>
-          <div class="field">
-            <label for="cfg_geminiKey">Gemini-API-Schlüssel (optional, außerhalb von Canvas)</label>
-            <input type="password" id="cfg_geminiKey" placeholder="AIza…" />
-            <span class="field-hint">Nur nötig, wenn du Fotoerkennung &amp; „Entdecken“ z. B. auf GitHub Pages nutzt.</span>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <button type="button" id="btnSaveAndSignIn" class="btn-primary">Speichern &amp; mit Google anmelden</button>
-          <button type="button" id="btnStartDemo" class="btn-secondary">Demo-Modus starten</button>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary" data-close-modal="modalSettings">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toastContainer" class="toast-container"></div>
 
   <script>
-    /* =========================================================================
-       1. KONSTANTEN & DATENMODELL
-       ========================================================================= */
-    const SHEET_NAME = 'Anhaenger';
-    const HEADERS = [
+    const CATEGORIES = [
+      'Engel',
+      'Weihnachtsmann',
+      'Nussknacker',
+      'Schneemann',
+      'Tiere',
+      'Musikanten',
+      'Bergmann & Figuren',
+      'Sterne & Symbole',
+      'Sonstiges'
+    ];
+
+    const SHEET_HEADERS = [
       'id', 'status', 'name', 'kategorie', 'serie', 'artikelnummer',
       'erscheinungsjahr', 'kaufpreis', 'kaufdatum', 'gekauft_bei', 'anzahl',
-      'aufbewahrungsort', 'zustand', 'originalverpackung', 'am_baum', 'notizen',
-      'foto_id', 'erstellt_am', 'erstellt_von', 'geaendert_am', 'geaendert_von', 'geloescht'
+      'aufbewahrungsort', 'zustand', 'originalverpackung', 'am_baum',
+      'notizen', 'foto_id', 'erstellt_am', 'erstellt_von',
+      'geaendert_am', 'geaendert_von', 'geloescht'
     ];
-    const CATEGORIES = [
-      'Engel', 'Weihnachtsmann', 'Nussknacker', 'Schneemann',
-      'Tiere', 'Musikanten', 'Bergmann & Figuren', 'Sterne & Symbole', 'Sonstiges'
-    ];
+
     const SCOPES = [
       'https://www.googleapis.com/auth/spreadsheets',
       'https://www.googleapis.com/auth/drive.file',
-      'https://www.googleapis.com/auth/drive.readonly',
-      'openid', 'email', 'profile'
+      'https://www.googleapis.com/auth/drive.readonly'
     ].join(' ');
 
-    const STORAGE_KEY = 'ulbricht_catalog_config_v1';
-    const IDB_NAME = 'ulbricht_photo_cache';
-    const IDB_STORE = 'photos';
-
-    // App-Zustand
-    const state = {
-      config: loadConfig(),
-      demoMode: false,
-      accessToken: null,
-      tokenExpiresAt: 0,
-      tokenClient: null,
-      userEmail: '',
-      userName: '',
-      canEdit: true,
-      items: [],          // alle nicht gelöschten Einträge
-      activeTab: 'sammlung',
-      categoryFilter: 'Alle',
-      sortBy: 'recent',
-      searchQuery: '',
-      viewMode: 'grid',
-      selectedFile: null, // neu gewähltes Foto (Blob)
-      photoRemoved: false,
-      formStatus: 'sammlung',
-      pendingDeleteId: null,
-      blobUrlCache: new Map(), // foto_id -> ObjectURL
-      db: null
+    const STORAGE_KEYS = {
+      settings: 'ulbricht_settings_v1',
+      auth: 'ulbricht_auth_v1'
     };
 
-    /* =========================================================================
-       2. DEMO-DATEN (15 realistische Christian-Ulbricht-Beispiele)
-       ========================================================================= */
     const DEMO_ITEMS = [
-      { id: 'd1', status: 'sammlung', name: 'Engel mit Trompete', kategorie: 'Engel', serie: 'Goldene Weihnacht', artikelnummer: '01 4020', erscheinungsjahr: 2022, kaufpreis: 34.90, kaufdatum: '2022-12-03', gekauft_bei: 'Weihnachtsmarkt Seiffen', anzahl: 1, aufbewahrungsort: 'Kiste 1', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: 'Klassiker aus der Manufaktur', foto_id: '' },
-      { id: 'd2', status: 'sammlung', name: 'Engel mit Geige', kategorie: 'Engel', serie: 'Goldene Weihnacht', artikelnummer: '01 4021', erscheinungsjahr: 2023, kaufpreis: 35.50, kaufdatum: '2023-11-28', gekauft_bei: 'christian-ulbricht.de', anzahl: 1, aufbewahrungsort: 'Kiste 1', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: '', foto_id: '' },
-      { id: 'd3', status: 'sammlung', name: 'Weihnachtsmann mit Sack', kategorie: 'Weihnachtsmann', serie: 'Rot-Weiß Klassik', artikelnummer: '01 4110', erscheinungsjahr: 2021, kaufpreis: 39.90, kaufdatum: '2021-12-10', gekauft_bei: 'Fachhandel Dresden', anzahl: 2, aufbewahrungsort: 'Kiste 1', zustand: 'Gut', originalverpackung: true, am_baum: true, notizen: 'Zweites Exemplar als Ersatz', foto_id: '' },
-      { id: 'd4', status: 'sammlung', name: 'Nussknacker König rot', kategorie: 'Nussknacker', serie: 'Königliche Garde', artikelnummer: '01 4205', erscheinungsjahr: 2020, kaufpreis: 42.00, kaufdatum: '2020-11-20', gekauft_bei: 'Seiffen', anzahl: 1, aufbewahrungsort: 'Kiste 2', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: '', foto_id: '' },
-      { id: 'd5', status: 'sammlung', name: 'Schneemann mit Besen', kategorie: 'Schneemann', serie: 'Winterfreunde', artikelnummer: '01 4301', erscheinungsjahr: 2022, kaufpreis: 29.90, kaufdatum: '2022-12-14', gekauft_bei: 'Weihnachtsmarkt Lübeck', anzahl: 1, aufbewahrungsort: 'Kiste 2', zustand: 'Gut', originalverpackung: false, am_baum: false, notizen: '', foto_id: '' },
-      { id: 'd6', status: 'sammlung', name: 'Kleiner Wichtel mit Laterne', kategorie: 'Bergmann & Figuren', serie: 'Seiffener Wichtel', artikelnummer: '01 4412', erscheinungsjahr: 2024, kaufpreis: 36.00, kaufdatum: '2024-12-01', gekauft_bei: 'christian-ulbricht.de', anzahl: 1, aufbewahrungsort: 'Kiste 2', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: 'Geschenk zum 1. Advent', foto_id: '' },
-      { id: 'd7', status: 'sammlung', name: 'Räuchermann Mini Bergmann', kategorie: 'Bergmann & Figuren', serie: 'Erzgebirge Tradition', artikelnummer: '01 4450', erscheinungsjahr: 2019, kaufpreis: 45.00, kaufdatum: '2019-12-05', gekauft_bei: 'Annaberg-Buchholz', anzahl: 1, aufbewahrungsort: 'Kiste 3', zustand: 'Gut', originalverpackung: true, am_baum: true, notizen: '', foto_id: '' },
-      { id: 'd8', status: 'sammlung', name: 'Hirsch im Winterwald', kategorie: 'Tiere', serie: 'Waldtiere', artikelnummer: '01 4510', erscheinungsjahr: 2023, kaufpreis: 32.00, kaufdatum: '2023-12-02', gekauft_bei: 'christian-ulbricht.de', anzahl: 1, aufbewahrungsort: 'Kiste 3', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '' },
-      { id: 'd9', status: 'sammlung', name: 'Trommlerjunge', kategorie: 'Musikanten', serie: 'Festmusik', artikelnummer: '01 4602', erscheinungsjahr: 2021, kaufpreis: 33.50, kaufdatum: '2021-12-08', gekauft_bei: 'Weihnachtsmarkt Rostock', anzahl: 1, aufbewahrungsort: 'Kiste 1', zustand: 'Gut', originalverpackung: true, am_baum: true, notizen: '', foto_id: '' },
-      { id: 'd10', status: 'sammlung', name: 'Kometenstern Holz natur', kategorie: 'Sterne & Symbole', serie: 'Naturholz', artikelnummer: '01 4700', erscheinungsjahr: 2020, kaufpreis: 18.90, kaufdatum: '2020-12-01', gekauft_bei: 'Seiffen', anzahl: 3, aufbewahrungsort: 'Kiste 3', zustand: 'Neuwertig', originalverpackung: false, am_baum: true, notizen: 'Schöne Maserung', foto_id: '' },
-      { id: 'd11', status: 'sammlung', name: 'Eule mit Schal', kategorie: 'Tiere', serie: 'Waldtiere', artikelnummer: '01 4514', erscheinungsjahr: 2024, kaufpreis: 31.00, kaufdatum: '2024-11-29', gekauft_bei: 'christian-ulbricht.de', anzahl: 1, aufbewahrungsort: 'Kiste 3', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: '', foto_id: '' },
-      { id: 'd12', status: 'wunsch', name: 'Engel mit Harfe', kategorie: 'Engel', serie: 'Goldene Weihnacht', artikelnummer: '01 4022', erscheinungsjahr: 2025, kaufpreis: 37.90, kaufdatum: '', gekauft_bei: '', anzahl: 1, aufbewahrungsort: '', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: 'Ergänzt die Engel-Serie', foto_id: '' },
-      { id: 'd13', status: 'wunsch', name: 'Nussknacker Soldat blau', kategorie: 'Nussknacker', serie: 'Königliche Garde', artikelnummer: '01 4208', erscheinungsjahr: 2024, kaufpreis: 44.00, kaufdatum: '', gekauft_bei: '', anzahl: 1, aufbewahrungsort: '', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '' },
-      { id: 'd14', status: 'wunsch', name: 'Schneemann mit Ski', kategorie: 'Schneemann', serie: 'Winterfreunde', artikelnummer: '01 4305', erscheinungsjahr: 2025, kaufpreis: 31.90, kaufdatum: '', gekauft_bei: '', anzahl: 1, aufbewahrungsort: '', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '' },
-      { id: 'd15', status: 'wunsch', name: 'Rotkehlchen im Kranz', kategorie: 'Tiere', serie: 'Waldtiere', artikelnummer: '01 4520', erscheinungsjahr: 2025, kaufpreis: 29.50, kaufdatum: '', gekauft_bei: '', anzahl: 1, aufbewahrungsort: '', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '' }
+      { id: 'd1', status: 'sammlung', name: 'Engel mit Trompete', kategorie: 'Engel', serie: 'Himmelsorchester', artikelnummer: '04101', erscheinungsjahr: 2023, kaufpreis: 34, kaufdatum: '2023-12-10', gekauft_bei: 'Weihnachtsmarkt Seiffen', anzahl: 2, aufbewahrungsort: 'Kiste 1', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: 'Mit Goldkordel', foto_id: '', geloescht: false },
+      { id: 'd2', status: 'sammlung', name: 'Weihnachtsmann mit Laterne', kategorie: 'Weihnachtsmann', serie: 'Waldweihnacht', artikelnummer: '04210', erscheinungsjahr: 2022, kaufpreis: 38, kaufdatum: '2022-12-04', gekauft_bei: 'Fachhandel Dresden', anzahl: 1, aufbewahrungsort: 'Kiste 1', zustand: 'Gut', originalverpackung: true, am_baum: true, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd3', status: 'sammlung', name: 'Nussknacker Husar', kategorie: 'Nussknacker', serie: 'Garde', artikelnummer: '04305', erscheinungsjahr: 2024, kaufpreis: 42, kaufdatum: '2024-11-28', gekauft_bei: 'ulbricht.com', anzahl: 1, aufbewahrungsort: 'Kiste 2', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd4', status: 'sammlung', name: 'Schneemann mit Besen', kategorie: 'Schneemann', serie: 'Winterzauber', artikelnummer: '04402', erscheinungsjahr: 2021, kaufpreis: 29, kaufdatum: '2021-12-14', gekauft_bei: 'Weihnachtsmarkt Seiffen', anzahl: 1, aufbewahrungsort: 'Kiste 2', zustand: 'Gut', originalverpackung: false, am_baum: true, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd5', status: 'sammlung', name: 'Rotkehlchen auf Zweig', kategorie: 'Tiere', serie: 'Waldtiere', artikelnummer: '04512', erscheinungsjahr: 2024, kaufpreis: 26, kaufdatum: '2024-12-01', gekauft_bei: 'Sternehaus', anzahl: 2, aufbewahrungsort: 'Kiste 3', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd6', status: 'sammlung', name: 'Kurrendesänger mit Buch', kategorie: 'Musikanten', serie: 'Himmelsorchester', artikelnummer: '04608', erscheinungsjahr: 2023, kaufpreis: 33, kaufdatum: '2023-12-18', gekauft_bei: 'Erzgebirgskunst', anzahl: 1, aufbewahrungsort: 'Kiste 1', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd7', status: 'sammlung', name: 'Bergmann mit Grubenlicht', kategorie: 'Bergmann & Figuren', serie: 'Mettenzug', artikelnummer: '04701', erscheinungsjahr: 2020, kaufpreis: 36, kaufdatum: '2020-12-08', gekauft_bei: 'Freiberg', anzahl: 1, aufbewahrungsort: 'Kiste 4', zustand: 'Gebraucht', originalverpackung: false, am_baum: false, notizen: 'Erstes Stück', foto_id: '', geloescht: false },
+      { id: 'd8', status: 'sammlung', name: 'Herrnhuter Stern Holz', kategorie: 'Sterne & Symbole', serie: 'Lichterglanz', artikelnummer: '04804', erscheinungsjahr: 2024, kaufpreis: 24, kaufdatum: '2024-11-20', gekauft_bei: 'ulbricht.com', anzahl: 3, aufbewahrungsort: 'Kiste 3', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd9', status: 'sammlung', name: 'Engel mit Geige', kategorie: 'Engel', serie: 'Himmelsorchester', artikelnummer: '04104', erscheinungsjahr: 2023, kaufpreis: 34, kaufdatum: '2023-12-11', gekauft_bei: 'Seiffen', anzahl: 1, aufbewahrungsort: 'Kiste 1', zustand: 'Neuwertig', originalverpackung: true, am_baum: true, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd10', status: 'sammlung', name: 'Rehkitz im Schnee', kategorie: 'Tiere', serie: 'Waldtiere', artikelnummer: '04519', erscheinungsjahr: 2022, kaufpreis: 28, kaufdatum: '2022-12-19', gekauft_bei: 'Fachhandel', anzahl: 1, aufbewahrungsort: 'Kiste 3', zustand: 'Gut', originalverpackung: true, am_baum: false, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd11', status: 'sammlung', name: 'Tannenzapfen bemalt', kategorie: 'Sonstiges', serie: 'Lichterglanz', artikelnummer: '04902', erscheinungsjahr: 2021, kaufpreis: 19, kaufdatum: '2021-12-02', gekauft_bei: 'Weihnachtsmarkt', anzahl: 2, aufbewahrungsort: 'Kiste 4', zustand: 'Gut', originalverpackung: false, am_baum: true, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd12', status: 'wunsch', name: 'Engel mit Cello', kategorie: 'Engel', serie: 'Himmelsorchester', artikelnummer: '04109', erscheinungsjahr: 2025, kaufpreis: 37, kaufdatum: '', gekauft_bei: '', anzahl: 1, aufbewahrungsort: '', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd13', status: 'wunsch', name: 'Nussknacker König', kategorie: 'Nussknacker', serie: 'Garde', artikelnummer: '04312', erscheinungsjahr: 2025, kaufpreis: 46, kaufdatum: '', gekauft_bei: '', anzahl: 1, aufbewahrungsort: '', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd14', status: 'wunsch', name: 'Eichhörnchen mit Nuss', kategorie: 'Tiere', serie: 'Waldtiere', artikelnummer: '04525', erscheinungsjahr: 2026, kaufpreis: 29, kaufdatum: '', gekauft_bei: '', anzahl: 1, aufbewahrungsort: '', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '', geloescht: false },
+      { id: 'd15', status: 'wunsch', name: 'Weihnachtsmann Skifahrer', kategorie: 'Weihnachtsmann', serie: 'Winterzauber', artikelnummer: '04233', erscheinungsjahr: 2026, kaufpreis: 41, kaufdatum: '', gekauft_bei: '', anzahl: 1, aufbewahrungsort: '', zustand: 'Neuwertig', originalverpackung: true, am_baum: false, notizen: '', foto_id: '', geloescht: false }
     ];
 
-    /* =========================================================================
-       3. HILFSFUNKTIONEN (Formatierung, IDs, IndexedDB, SVG-Platzhalter)
-       ========================================================================= */
-    function loadConfig() {
+    const state = {
+      tab: 'sammlung',
+      category: 'Alle',
+      search: '',
+      sort: 'newest',
+      viewMode: 'grid',
+      items: [],
+      canEdit: true,
+      isDemo: true,
+      settings: loadSettings(),
+      auth: loadAuth(),
+      tokenClient: null,
+      photoCache: new Map(),
+      discoverItems: []
+    };
+
+    function loadSettings() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : { clientId: '', sheetId: '', folderId: '', geminiKey: '' };
+        return Object.assign({ clientId: '', spreadsheetId: '', folderId: '', geminiApiKey: '' }, JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || '{}'));
       } catch {
-        return { clientId: '', sheetId: '', folderId: '', geminiKey: '' };
+        return { clientId: '', spreadsheetId: '', folderId: '', geminiApiKey: '' };
       }
     }
 
-    function saveConfig(cfg) {
-      state.config = cfg;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+    function saveSettings(next) {
+      state.settings = next;
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(next));
     }
 
-    function extractGoogleId(input) {
-      if (!input) return '';
-      const trimmed = input.trim();
-      const sheetMatch = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (sheetMatch) return sheetMatch[1];
-      const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9-_]+)/);
-      if (folderMatch) return folderMatch[1];
-      return trimmed;
+    function loadAuth() {
+      try {
+        return Object.assign({ accessToken: '', expiresAt: 0, email: '', name: '' }, JSON.parse(localStorage.getItem(STORAGE_KEYS.auth) || '{}'));
+      } catch {
+        return { accessToken: '', expiresAt: 0, email: '', name: '' };
+      }
     }
 
-    function generateId() {
-      return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    function saveAuth(next) {
+      state.auth = next;
+      localStorage.setItem(STORAGE_KEYS.auth, JSON.stringify(next));
     }
 
-    function formatEuro(num) {
-      const n = Number(num) || 0;
-      return n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+    function extractId(value, kind) {
+      const v = (value || '').trim();
+      if (!v) return '';
+      if (kind === 'sheet') {
+        const m = v.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        return m ? m[1] : v;
+      }
+      const m = v.match(/\/folders\/([a-zA-Z0-9-_]+)/);
+      return m ? m[1] : v;
     }
 
-    function sanitizeFilename(name) {
-      return (name || 'foto')
-        .toLowerCase()
-        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-        .replace(/[^a-z0-9-_]+/g, '_')
-        .replace(/^_+|_+$/g, '')
-        .slice(0, 48);
+    function hasValidToken() {
+      return Boolean(state.auth.accessToken) && Date.now() < (state.auth.expiresAt - 120000);
     }
 
-    function showToast(msg, isError = false) {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      el.className = 'toast' + (isError ? ' error' : '');
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => el.remove(), 3800);
-    }
-
-    function setGlobalAlert(msg) {
-      const el = document.getElementById('globalAlert');
-      if (!msg) {
+    function showBanner(message, isError = false, actionLabel = '', onAction = null) {
+      const el = document.getElementById('statusBanner');
+      if (!message) {
         el.classList.add('hidden');
-        el.textContent = '';
-      } else {
-        el.classList.remove('hidden');
-        el.textContent = msg;
+        el.innerHTML = '';
+        return;
+      }
+      el.classList.remove('hidden');
+      el.classList.toggle('banner-error', isError);
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      if (actionLabel && typeof onAction === 'function') {
+        const btn = document.createElement('button');
+        btn.className = 'secondary-btn';
+        btn.type = 'button';
+        btn.textContent = actionLabel;
+        btn.onclick = onAction;
+        el.appendChild(btn);
       }
     }
 
     function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    function categoryPlaceholderSvg(cat) {
-      const paths = {
-        'Engel': '<circle cx="12" cy="8" r="2.5"/><path d="M12 10.5 7 18h10l-5-7.5Z"/><path d="M9 12c-3-1-5-3-4-5 2 0 3.5 1.5 4 3m6 2c3-1 5-3 4-5-2 0-3.5 1.5-4 3"/>',
-        'Weihnachtsmann': '<circle cx="12" cy="11" r="4"/><path d="M8 9c0-3 2-5 4-5s4 2 4 5"/><path d="M7 19a5 5 0 0 1 10 0"/>',
-        'Nussknacker': '<rect x="8" y="4" width="8" height="4" rx="1"/><circle cx="12" cy="11" r="3"/><rect x="8" y="14" width="8" height="6" rx="1"/>',
-        'Schneemann': '<circle cx="12" cy="8" r="2.8"/><circle cx="12" cy="15" r="4.5"/><path d="M9 5h6"/>',
-        'Tiere': '<path d="M7 10 5 5l4 3h6l4-3-2 5"/><circle cx="12" cy="14" r="5"/>',
-        'Musikanten': '<circle cx="9" cy="17" r="3"/><path d="M12 17V5l7-2v12"/><circle cx="16" cy="15" r="3"/>',
-        'Bergmann & Figuren': '<path d="M12 3 4 9h16L12 3Z"/><rect x="7" y="9" width="10" height="10" rx="1"/><path d="M10 19v-4h4v4"/>',
-        'Sterne & Symbole': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
-        'Sonstiges': '<circle cx="12" cy="13" r="6"/><path d="M12 4v3m-2 0h4"/>'
-      };
-      const inner = paths[cat] || paths['Sonstiges'];
-      return `<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.45">${inner}</svg>`;
+    function placeholderSvg(category) {
+      const label = encodeURIComponent(category || 'Baumanhänger');
+      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23f2f3f5"/><circle cx="200" cy="118" r="42" fill="none" stroke="%23b3122b" stroke-width="4"/><path d="M200 160 L150 235 L250 235 Z" fill="%231f4d3a" opacity="0.85"/><text x="200" y="272" text-anchor="middle" font-family="sans-serif" font-size="16" fill="%235a5f6b">${label}</text></svg>`;
     }
 
-    // IndexedDB Cache für Drive-Fotos
-    function initIdb() {
-      return new Promise((resolve) => {
-        if (!window.indexedDB) return resolve(null);
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE);
+    function initTokenClient() {
+      if (!state.settings.clientId || !window.google?.accounts?.oauth2) return null;
+      return window.google.accounts.oauth2.initTokenClient({
+        client_id: state.settings.clientId.trim(),
+        scope: SCOPES,
+        callback: async (resp) => {
+          if (resp.error) {
+            if (resp.error === 'consent_required' || resp.error === 'interaction_required') {
+              showBanner('Anmeldung abgelaufen – bitte erneut anmelden.', true, 'Erneut anmelden', () => requestAuth('consent'));
+            }
+            return;
           }
-        };
+          const expiresAt = Date.now() + (Number(resp.expires_in || 3600) * 1000);
+          const nextAuth = Object.assign({}, state.auth, { accessToken: resp.access_token, expiresAt });
+          saveAuth(nextAuth);
+          await fetchUserInfo();
+          state.isDemo = false;
+          updateHeaderUI();
+          await loadFromGoogle();
+        }
+      });
+    }
+
+    function requestAuth(prompt = '') {
+      if (!state.settings.clientId) {
+        openSettingsModal();
+        return;
+      }
+      state.tokenClient = initTokenClient();
+      if (!state.tokenClient) {
+        showBanner('Google-Anmeldung wird noch geladen.', true);
+        return;
+      }
+      state.tokenClient.requestAccessToken({ prompt });
+    }
+
+    async function ensureToken(silent = true) {
+      if (hasValidToken()) return state.auth.accessToken;
+      if (!state.settings.clientId) return null;
+      return new Promise((resolve) => {
+        const client = window.google?.accounts?.oauth2?.initTokenClient({
+          client_id: state.settings.clientId.trim(),
+          scope: SCOPES,
+          callback: (resp) => {
+            if (resp.error || !resp.access_token) {
+              if (!silent) {
+                showBanner('Anmeldung abgelaufen – bitte erneut anmelden.', true, 'Erneut anmelden', () => requestAuth('consent'));
+              }
+              resolve(null);
+              return;
+            }
+            const expiresAt = Date.now() + (Number(resp.expires_in || 3600) * 1000);
+            saveAuth(Object.assign({}, state.auth, { accessToken: resp.access_token, expiresAt }));
+            resolve(resp.access_token);
+          }
+        });
+        if (!client) return resolve(null);
+        client.requestAccessToken({ prompt: silent ? '' : 'consent' });
+      });
+    }
+
+    async function fetchUserInfo() {
+      if (!state.auth.accessToken) return;
+      try {
+        const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+          headers: { Authorization: `Bearer ${state.auth.accessToken}` }
+        });
+        if (r.ok) {
+          const u = await r.json();
+          saveAuth(Object.assign({}, state.auth, { email: u.email || '', name: u.name || '' }));
+        }
+      } catch {}
+    }
+
+    async function googleFetch(url, options = {}) {
+      let token = await ensureToken(true);
+      if (!token) throw new Error('Anmeldung abgelaufen – bitte erneut anmelden.');
+      let res = await fetch(url, Object.assign({}, options, {
+        headers: Object.assign({}, options.headers || {}, { Authorization: `Bearer ${token}` })
+      }));
+      if (res.status === 401) {
+        token = await ensureToken(false);
+        if (!token) throw new Error('Anmeldung abgelaufen – bitte erneut anmelden.');
+        res = await fetch(url, Object.assign({}, options, {
+          headers: Object.assign({}, options.headers || {}, { Authorization: `Bearer ${token}` })
+        }));
+      }
+      if (res.status === 403) {
+        throw new Error('Kein Zugriff auf die Tabelle – bitte Freigabe prüfen.');
+      }
+      return res;
+    }
+
+    function openIdb() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) return resolve(null);
+        const req = indexedDB.open('ulbricht_photos_v1', 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('blobs');
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => resolve(null);
       });
     }
 
-    async function idbGet(key) {
-      if (!state.db) return null;
-      return new Promise((resolve) => {
-        const tx = state.db.transaction(IDB_STORE, 'readonly');
-        const req = tx.objectStore(IDB_STORE).get(key);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => resolve(null);
-      });
-    }
-
-    async function idbSet(key, blob) {
-      if (!state.db) return;
+    async function getPhotoUrl(fileId, category) {
+      if (!fileId) return placeholderSvg(category);
+      if (state.photoCache.has(fileId)) return state.photoCache.get(fileId);
+      const db = await openIdb();
+      if (db) {
+        const cachedBlob = await new Promise((res) => {
+          const tx = db.transaction('blobs', 'readonly');
+          const g = tx.objectStore('blobs').get(fileId);
+          g.onsuccess = () => res(g.result || null);
+          g.onerror = () => res(null);
+        });
+        if (cachedBlob) {
+          const url = URL.createObjectURL(cachedBlob);
+          state.photoCache.set(fileId, url);
+          return url;
+        }
+      }
       try {
-        const tx = state.db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).put(blob, key);
+        const r = await googleFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
+        if (!r.ok) return placeholderSvg(category);
+        const blob = await r.blob();
+        if (db) {
+          const tx = db.transaction('blobs', 'readwrite');
+          tx.objectStore('blobs').put(blob, fileId);
+        }
+        const url = URL.createObjectURL(blob);
+        state.photoCache.set(fileId, url);
+        return url;
       } catch {
-        // Speicherlimit ignorieren
+        return placeholderSvg(category);
       }
     }
 
-    /* =========================================================================
-       4. GOOGLE AUTH (Google Identity Services)
-       ========================================================================= */
-    function initTokenClient() {
-      if (!window.google || !google.accounts || !google.accounts.oauth2) {
-        return false;
-      }
-      if (!state.config.clientId) return false;
-
-      state.tokenClient = google.accounts.oauth2.initTokenClient({
-        client_id: state.config.clientId,
-        scope: SCOPES,
-        callback: async (resp) => {
-          if (resp.error) {
-            setGlobalAlert('Anmeldung fehlgeschlagen: ' + resp.error);
-            return;
-          }
-          state.accessToken = resp.access_token;
-          state.tokenExpiresAt = Date.now() + (Number(resp.expires_in) || 3500) * 1000;
-          state.demoMode = false;
-          document.getElementById('demoBanner').classList.add('hidden');
-          setGlobalAlert('');
-          await fetchUserInfo();
-          await checkEditPermissions();
-          await loadItems();
-        }
-      });
-      return true;
-    }
-
-    function requestSignIn(promptMode = 'select_account') {
-      if (!initTokenClient()) {
-        showToast('Google-Anmeldung nicht geladen oder Client-ID fehlt.', true);
-        openModal('modalSettings');
-        return;
-      }
-      state.tokenClient.requestAccessToken({ prompt: promptMode });
-    }
-
-    async function ensureValidToken() {
-      if (state.demoMode) return false;
-      if (state.accessToken && Date.now() < state.tokenExpiresAt - 60000) {
-        return true;
-      }
-      setGlobalAlert('Anmeldung abgelaufen – bitte erneut anmelden.');
-      return false;
-    }
-
-    async function fetchUserInfo() {
+    async function loadFromGoogle() {
+      const sheetId = extractId(state.settings.spreadsheetId, 'sheet');
+      if (!sheetId || !state.auth.accessToken) return;
       try {
-        const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-          headers: { Authorization: `Bearer ${state.accessToken}` }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          state.userEmail = data.email || '';
-          state.userName = data.name || state.userEmail;
-          document.getElementById('userLabel').textContent = state.userName;
-          document.getElementById('userChip').style.display = 'flex';
-        }
-      } catch {
-        // optional
-      }
-    }
+        const metaRes = await googleFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(sheetId)}?fields=capabilities(canEdit)`);
+        const meta = await metaRes.json();
+        state.canEdit = meta?.capabilities?.canEdit !== false;
 
-    function signOut() {
-      if (state.accessToken && window.google?.accounts?.oauth2) {
-        google.accounts.oauth2.revoke(state.accessToken, () => {});
-      }
-      state.accessToken = null;
-      state.tokenExpiresAt = 0;
-      state.userEmail = '';
-      state.userName = '';
-      state.items = [];
-      document.getElementById('userChip').style.display = 'none';
-      renderAll();
-      showToast('Abgemeldet');
-    }
-
-    async function checkEditPermissions() {
-      try {
-        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(state.config.sheetId)}?fields=capabilities(canEdit),name`;
-        const res = await fetch(url, {
-          headers: { Authorization: `Bearer ${state.accessToken}` }
-        });
-        if (res.status === 403 || res.status === 404) {
-          setGlobalAlert('Kein Zugriff auf die Tabelle – bitte Freigabe prüfen.');
-          state.canEdit = false;
-          updatePermissionUI();
-          return;
-        }
-        const data = await res.json();
-        state.canEdit = data.capabilities?.canEdit !== false;
-        updatePermissionUI();
-      } catch {
-        state.canEdit = true;
-        updatePermissionUI();
-      }
-    }
-
-    function updatePermissionUI() {
-      const readonly = !state.canEdit && !state.demoMode;
-      document.getElementById('readonlyBadge').classList.toggle('hidden', !readonly);
-      document.getElementById('btnAdd').classList.toggle('hidden', readonly);
-    }
-
-    /* =========================================================================
-       5. GOOGLE SHEETS API v4 (Dynamisches Mapping & Nebenläufigkeit)
-       ========================================================================= */
-    async function sheetsFetch(path, options = {}) {
-      const ok = await ensureValidToken();
-      if (!ok) throw new Error('Kein gültiges Token');
-      const base = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.config.sheetId)}`;
-      const res = await fetch(base + path, {
-        ...options,
-        headers: {
-          Authorization: `Bearer ${state.accessToken}`,
-          'Content-Type': 'application/json',
-          ...(options.headers || {})
-        }
-      });
-      if (res.status === 401) {
-        setGlobalAlert('Anmeldung abgelaufen – bitte erneut anmelden.');
-        throw new Error('Unauthorized');
-      }
-      if (res.status === 403) {
-        setGlobalAlert('Kein Zugriff auf die Tabelle – bitte Freigabe prüfen.');
-        throw new Error('Forbidden');
-      }
-      if (!res.ok) {
-        const txt = await res.text();
-        throw new Error(`Sheets-Fehler (${res.status}): ${txt}`);
-      }
-      return res.json();
-    }
-
-    async function ensureSheetExists() {
-      const meta = await sheetsFetch('?fields=sheets.properties.title');
-      const exists = (meta.sheets || []).some(s => s.properties.title === SHEET_NAME);
-      if (!exists) {
-        await sheetsFetch(':batchUpdate', {
-          method: 'POST',
-          body: JSON.stringify({
-            requests: [{ addSheet: { properties: { title: SHEET_NAME } } }]
-          })
-        });
-      }
-      const headerRes = await sheetsFetch(`/values/${encodeURIComponent(SHEET_NAME + '!1:1')}`);
-      if (!headerRes.values || !headerRes.values[0] || headerRes.values[0].length === 0) {
-        await sheetsFetch(`/values/${encodeURIComponent(SHEET_NAME + '!A1')}?valueInputOption=RAW`, {
-          method: 'PUT',
-          body: JSON.stringify({ values: [HEADERS] })
-        });
-      }
-    }
-
-    function rowToItem(row, colMap) {
-      const get = (k) => (colMap[k] !== undefined ? (row[colMap[k]] ?? '') : '');
-      const parseBool = (v) => String(v).toUpperCase() === 'TRUE' || v === true;
-      return {
-        id: String(get('id')),
-        status: get('status') === 'wunsch' ? 'wunsch' : 'sammlung',
-        name: String(get('name')),
-        kategorie: String(get('kategorie')) || 'Sonstiges',
-        serie: String(get('serie')),
-        artikelnummer: String(get('artikelnummer')),
-        erscheinungsjahr: get('erscheinungsjahr') ? Number(get('erscheinungsjahr')) : '',
-        kaufpreis: get('kaufpreis') !== '' ? Number(String(get('kaufpreis')).replace(',', '.')) : 0,
-        kaufdatum: String(get('kaufdatum')),
-        gekauft_bei: String(get('gekauft_bei')),
-        anzahl: get('anzahl') ? Math.max(1, Number(get('anzahl'))) : 1,
-        aufbewahrungsort: String(get('aufbewahrungsort')),
-        zustand: String(get('zustand')) || 'Neuwertig',
-        originalverpackung: parseBool(get('originalverpackung')),
-        am_baum: parseBool(get('am_baum')),
-        notizen: String(get('notizen')),
-        foto_id: String(get('foto_id')),
-        erstellt_am: String(get('erstellt_am')),
-        erstellt_von: String(get('erstellt_von')),
-        geaendert_am: String(get('geaendert_am')),
-        geaendert_von: String(get('geaendert_von')),
-        geloescht: parseBool(get('geloescht'))
-      };
-    }
-
-    function itemToRow(item, headerRow) {
-      return headerRow.map(h => {
-        const key = h.trim().toLowerCase();
-        const val = item[key];
-        if (typeof val === 'boolean') return val ? 'TRUE' : 'FALSE';
-        return val ?? '';
-      });
-    }
-
-    async function loadItems() {
-      if (state.demoMode) {
-        renderAll();
-        return;
-      }
-      const btn = document.getElementById('btnRefresh');
-      btn.classList.add('spinning');
-      try {
-        await ensureSheetExists();
-        const data = await sheetsFetch(`/values/${encodeURIComponent(SHEET_NAME)}`);
-        const values = data.values || [];
-        if (values.length <= 1) {
+        const valRes = await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/Anhaenger!A1:Z1000`);
+        if (!valRes.ok) throw new Error('Kein Zugriff auf die Tabelle – bitte Freigabe prüfen.');
+        const data = await valRes.json();
+        const rows = data.values || [];
+        if (!rows.length) {
+          await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/Anhaenger!A1:V1?valueInputOption=USER_ENTERED`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ values: [SHEET_HEADERS] })
+          });
           state.items = [];
-          renderAll();
-          return;
+        } else {
+          const headers = rows[0].map(h => String(h).trim().toLowerCase());
+          state.items = rows.slice(1).map((r) => {
+            const obj = {};
+            headers.forEach((h, i) => { obj[h] = r[i] ?? ''; });
+            return {
+              id: String(obj.id || ''),
+              status: obj.status === 'wunsch' ? 'wunsch' : 'sammlung',
+              name: String(obj.name || ''),
+              kategorie: CATEGORIES.includes(obj.kategorie) ? obj.kategorie : 'Sonstiges',
+              serie: String(obj.serie || ''),
+              artikelnummer: String(obj.artikelnummer || ''),
+              erscheinungsjahr: obj.erscheinungsjahr ? Number(obj.erscheinungsjahr) : '',
+              kaufpreis: obj.kaufpreis ? Number(String(obj.kaufpreis).replace(',', '.')) : 0,
+              kaufdatum: String(obj.kaufdatum || ''),
+              gekauft_bei: String(obj.gekauft_bei || ''),
+              anzahl: Math.max(1, Number(obj.anzahl || 1)),
+              aufbewahrungsort: String(obj.aufbewahrungsort || ''),
+              zustand: String(obj.zustand || 'Neuwertig'),
+              originalverpackung: String(obj.originalverpackung).toUpperCase() === 'TRUE',
+              am_baum: String(obj.am_baum).toUpperCase() === 'TRUE',
+              notizen: String(obj.notizen || ''),
+              foto_id: String(obj.foto_id || ''),
+              geloescht: String(obj.geloescht).toUpperCase() === 'TRUE'
+            };
+          }).filter(x => x.id && !x.geloescht);
         }
-        const headerRow = values[0].map(h => String(h).trim().toLowerCase());
-        const colMap = {};
-        headerRow.forEach((h, i) => { colMap[h] = i; });
-
-        state.items = values.slice(1)
-          .map(r => rowToItem(r, colMap))
-          .filter(it => it.id && !it.geloescht);
-
-        setGlobalAlert('');
-        renderAll();
+        showBanner(state.canEdit ? '' : 'Nur-Lese-Zugriff: Bearbeiten-Funktionen sind ausgeblendet.', false);
+        render();
       } catch (err) {
-        showToast(err.message || 'Fehler beim Laden der Tabelle', true);
-      } finally {
-        btn.classList.remove('spinning');
+        showBanner(err.message || 'Fehler beim Laden der Tabelle.', true, 'Erneut anmelden', () => requestAuth('consent'));
       }
     }
 
-    async function appendItem(item) {
-      const headerRes = await sheetsFetch(`/values/${encodeURIComponent(SHEET_NAME + '!1:1')}`);
-      const headerRow = (headerRes.values && headerRes.values[0]) ? headerRes.values[0] : HEADERS;
-      const row = itemToRow(item, headerRow);
-      await sheetsFetch(`/values/${encodeURIComponent(SHEET_NAME + '!A1')}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`, {
-        method: 'POST',
-        body: JSON.stringify({ values: [row] })
+    async function saveItemToGoogle(item, isNew) {
+      if (state.isDemo) {
+        if (isNew) state.items.unshift(item);
+        else state.items = state.items.map(x => x.id === item.id ? item : x);
+        render();
+        return;
+      }
+      const sheetId = extractId(state.settings.spreadsheetId, 'sheet');
+      const now = new Date().toISOString();
+      const actor = state.auth.email || 'unbekannt';
+      const valRes = await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/Anhaenger!A1:Z1000`);
+      const data = await valRes.json();
+      const rows = data.values || [SHEET_HEADERS];
+      const headers = rows[0].map(h => String(h).trim().toLowerCase());
+      const idCol = Math.max(0, headers.indexOf('id'));
+
+      const rowValues = headers.map((h) => {
+        if (h === 'erstellt_am') return isNew ? now : (rows.find(r => r[idCol] === item.id)?.[headers.indexOf('erstellt_am')] || now);
+        if (h === 'erstellt_von') return isNew ? actor : (rows.find(r => r[idCol] === item.id)?.[headers.indexOf('erstellt_von')] || actor);
+        if (h === 'geaendert_am') return now;
+        if (h === 'geaendert_von') return actor;
+        if (h === 'geloescht') return item.geloescht ? 'TRUE' : 'FALSE';
+        if (h === 'originalverpackung') return item.originalverpackung ? 'TRUE' : 'FALSE';
+        if (h === 'am_baum') return item.am_baum ? 'TRUE' : 'FALSE';
+        return item[h] ?? '';
       });
+
+      if (isNew) {
+        await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/Anhaenger!A:V:append?valueInputOption=USER_ENTERED`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ values: [rowValues] })
+        });
+      } else {
+        const rowIndex = rows.findIndex((r, idx) => idx > 0 && String(r[idCol]) === String(item.id));
+        if (rowIndex === -1) throw new Error('Eintrag wurde in der Tabelle nicht mehr gefunden.');
+        const sheetRowNum = rowIndex + 1;
+        await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/Anhaenger!A${sheetRowNum}:V${sheetRowNum}?valueInputOption=USER_ENTERED`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ values: [rowValues] })
+        });
+      }
+      await loadFromGoogle();
     }
 
-    async function updateItemByFreshId(item) {
-      const data = await sheetsFetch(`/values/${encodeURIComponent(SHEET_NAME)}`);
-      const values = data.values || [];
-      if (values.length < 2) throw new Error('Eintrag nicht gefunden.');
-      const headerRow = values[0].map(h => String(h).trim().toLowerCase());
-      const idIdx = headerRow.indexOf('id');
-      if (idIdx === -1) throw new Error('Spalte "id" fehlt in der Tabelle.');
-
-      const rowIndex = values.findIndex((r, i) => i > 0 && String(r[idIdx]) === String(item.id));
-      if (rowIndex === -1) throw new Error('Eintrag wurde inzwischen entfernt.');
-
-      const sheetRowNum = rowIndex + 1; // 1-basiert
-      const updatedRow = itemToRow(item, headerRow);
-      await sheetsFetch(`/values/${encodeURIComponent(SHEET_NAME + '!A' + sheetRowNum)}?valueInputOption=USER_ENTERED`, {
-        method: 'PUT',
-        body: JSON.stringify({ values: [updatedRow] })
+    async function resizePhoto(file) {
+      const img = await new Promise((res, rej) => {
+        const i = new Image();
+        i.onload = () => res(i);
+        i.onerror = rej;
+        i.src = URL.createObjectURL(file);
       });
-    }
-
-    /* =========================================================================
-       6. GOOGLE DRIVE API v3 (Skalieren, Multipart-Upload, Blob-Caching)
-       ========================================================================= */
-    function resizeImageToJpegBlob(file, maxEdge = 1200, quality = 0.85) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          let { width, height } = img;
-          if (width > maxEdge || height > maxEdge) {
-            if (width >= height) {
-              height = Math.round((height * maxEdge) / width);
-              width = maxEdge;
-            } else {
-              width = Math.round((width * maxEdge) / height);
-              height = maxEdge;
-            }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          canvas.toBlob(
-            (blob) => blob ? resolve(blob) : reject(new Error('Bildkonvertierung fehlgeschlagen')),
-            'image/jpeg',
-            quality
-          );
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          reject(new Error('Bild konnte nicht geladen werden.'));
-        };
-        img.src = url;
-      });
+      const maxDim = 1200;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+        else { width = Math.round((width * maxDim) / height); height = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.85));
+      const base64 = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+      return { blob, base64 };
     }
 
     async function uploadPhotoToDrive(blob, filename) {
-      const ok = await ensureValidToken();
-      if (!ok) throw new Error('Kein gültiges Token für Drive-Upload.');
-      const metadata = {
-        name: filename,
-        mimeType: 'image/jpeg',
-        parents: state.config.folderId ? [state.config.folderId] : undefined
-      };
-      const form = new FormData();
-      form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-      form.append('file', blob);
+      const folderId = extractId(state.settings.folderId, 'folder');
+      const metadata = { name: filename, mimeType: 'image/jpeg' };
+      if (folderId) metadata.parents = [folderId];
+      const boundary = '-------314159265358979323846';
+      const body = new Blob([
+        `--${boundary}
+Content-Type: application/json; charset=UTF-8
 
-      const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+${JSON.stringify(metadata)}
+`,
+        `--${boundary}
+Content-Type: image/jpeg
+
+`,
+        blob,
+        `
+--${boundary}--`
+      ]);
+      const res = await googleFetch(`https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id`, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${state.accessToken}` },
-        body: form
+        headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
+        body
       });
-      if (!res.ok) {
-        const txt = await res.text();
-        throw new Error(`Foto-Upload fehlgeschlagen (${res.status}): ${txt}`);
-      }
+      const json = await res.json();
+      return json.id || '';
+    }
+
+    async function recognizePhotoWithGemini(base64) {
+      const key = (state.settings.geminiApiKey || '').trim();
+      if (!key) return null;
+      const prompt = `Analysiere diesen hölzernen Christbaumanhänger der Marke Christian Ulbricht. Gib NUR JSON zurück mit den Schlüsseln: name, kategorie (genau einer aus ${CATEGORIES.join(', ')}), serie (nur wenn sicher), artikelnummer (nur wenn lesbar), sicherheit (hoch/mittel/niedrig).`;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64 } }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
       const data = await res.json();
-      return data.id;
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      return JSON.parse(text);
     }
 
-    async function loadPhotoBlobUrl(fotoId) {
-      if (!fotoId) return null;
-      if (state.blobUrlCache.has(fotoId)) return state.blobUrlCache.get(fotoId);
-
-      // Zuerst in IndexedDB schauen
-      const cached = await idbGet(fotoId);
-      if (cached) {
-        const url = URL.createObjectURL(cached);
-        state.blobUrlCache.set(fotoId, url);
-        return url;
-      }
-
-      if (state.demoMode || !state.accessToken) return null;
-
+    function isSafeGroundingUrl(url, groundingUrls) {
+      if (!url || typeof url !== 'string') return false;
+      const trimmed = url.trim();
+      if (!trimmed.startsWith('https://')) return false;
       try {
-        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fotoId)}?alt=media`, {
-          headers: { Authorization: `Bearer ${state.accessToken}` }
-        });
-        if (!res.ok) return null;
-        const blob = await res.blob();
-        await idbSet(fotoId, blob);
-        const url = URL.createObjectURL(blob);
-        state.blobUrlCache.set(fotoId, url);
-        return url;
-      } catch {
-        return null;
-      }
-    }
-
-    /* =========================================================================
-       7. GEMINI API (Fotoerkennung & Entdecken mit Search Grounding)
-       ========================================================================= */
-    function getGeminiEndpoint() {
-      const apiKey = state.config.geminiKey ? state.config.geminiKey.trim() : '';
-      return `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-    }
-
-    function blobToBase64(blob) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onloadend = () => resolve(String(r.result).split(',')[1]);
-        r.onerror = reject;
-        r.readAsDataURL(blob);
-      });
-    }
-
-    async function recognizePhotoWithGemini(blob) {
-      const statusEl = document.getElementById('aiPhotoStatus');
-      statusEl.className = 'alert-box';
-      statusEl.textContent = 'KI analysiert das Foto …';
-
-      try {
-        const base64 = await blobToBase64(blob);
-        const prompt = `Du erkennst hölzerne Christbaumanhänger der Erzgebirge-Marke Christian Ulbricht.
-Analysiere dieses Foto und gib ein JSON-Objekt zurück mit genau diesen Feldern:
-- name: kurzer, präziser deutscher Name des Motivs
-- kategorie: exakt eine aus [${CATEGORIES.join(', ')}]
-- serie: Serienname nur wenn sicher, sonst ""
-- artikelnummer: Artikelnummer nur wenn auf dem Foto/Etikett lesbar, sonst ""
-- sicherheit: "hoch", "mittel" oder "niedrig"`;
-
-        const payload = {
-          contents: [{
-            role: 'user',
-            parts: [
-              { text: prompt },
-              { inlineData: { mimeType: 'image/jpeg', data: base64 } }
-            ]
-          }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                name: { type: 'STRING' },
-                kategorie: { type: 'STRING' },
-                serie: { type: 'STRING' },
-                artikelnummer: { type: 'STRING' },
-                sicherheit: { type: 'STRING' }
-              },
-              required: ['name', 'kategorie', 'sicherheit']
-            }
-          }
-        };
-
-        const res = await fetch(getGeminiEndpoint(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('Gemini-Antwort fehlgeschlagen');
-        const json = await res.json();
-        const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error('Keine Erkennung erhalten');
-        const parsed = JSON.parse(text);
-
-        if (parsed.name && !document.getElementById('f_name').value) {
-          document.getElementById('f_name').value = parsed.name;
+        const parsed = new URL(trimmed);
+        if (groundingUrls.size > 0) {
+          return groundingUrls.has(trimmed) || Array.from(groundingUrls).some(g => g.startsWith(parsed.origin));
         }
-        if (parsed.kategorie && CATEGORIES.includes(parsed.kategorie)) {
-          document.getElementById('f_kategorie').value = parsed.kategorie;
-        }
-        if (parsed.serie) document.getElementById('f_serie').value = parsed.serie;
-        if (parsed.artikelnummer) document.getElementById('f_artikelnummer').value = parsed.artikelnummer;
-
-        statusEl.className = 'alert-box ok';
-        statusEl.textContent = `KI-Vorschlag eingefügt (Sicherheit: ${parsed.sicherheit}). Bitte kurz prüfen.`;
-        checkDuplicateName();
+        return false;
       } catch {
-        statusEl.className = 'alert-box warn';
-        statusEl.textContent = 'KI-Erkennung nicht verfügbar (evtl. Gemini-API-Schlüssel in den Einstellungen hinterlegen). Du kannst die Felder normal von Hand ausfüllen.';
+        return false;
       }
     }
 
     async function runDiscoverSearch() {
-      const statusEl = document.getElementById('discoverStatus');
-      const resultsEl = document.getElementById('discoverResults');
-      const btn = document.getElementById('btnSearchDiscover');
+      const key = (state.settings.geminiApiKey || '').trim();
       const focus = document.getElementById('discoverFocus').value;
-      const series = document.getElementById('discoverSeriesInput').value.trim();
+      const cat = document.getElementById('discoverCategory').value;
+      const queryText = document.getElementById('discoverQuery').value.trim();
+      const existingNames = state.items.map(i => i.name).slice(0, 120);
 
+      if (!key) {
+        showBanner('Für „Entdecken“ bitte in den Einstellungen einen Gemini-API-Schlüssel hinterlegen.', true);
+        return;
+      }
+
+      const btn = document.getElementById('discoverSearchBtn');
       btn.disabled = true;
-      resultsEl.innerHTML = '';
-      statusEl.innerHTML = '<div class="alert-box">Suche nach aktuellen Christian-Ulbricht-Baumanhängern …</div>';
-
-      const existingNames = state.items.map(i => i.name).filter(Boolean).join(', ');
-      let focusText = 'alle aktuell erhältlichen Motive';
-      if (focus === 'new') focusText = 'aktuelle Neuheiten';
-      if (focus === 'series' && series) focusText = `Anhänger zur Serie „${series}“`;
-
-      const prompt = `Suche auf christian-ulbricht.de und bei deutschen Fachhändlern nach aktuell erhältlichen hölzernen Christbaumanhängern der Marke Christian Ulbricht (Erzgebirge).
-Schwerpunkt: ${focusText}.
-Schließe diese bereits vorhandenen oder gewünschten Namen aus: ${existingNames || 'keine'}.
-Gib bis zu 8 Vorschläge als JSON-Array zurück. Jedes Objekt hat:
-- name (String)
-- kategorie (exakt eine aus: ${CATEGORIES.join(', ')})
-- serie (String, optional)
-- preis (Zahl in Euro, geschätzt falls nötig)
-- quelle_url (String, nur https:// Link)
-- begruendung (1 kurzer deutscher Satz)`;
+      btn.textContent = 'Suche läuft…';
 
       try {
-        const res = await fetch(getGeminiEndpoint(), {
+        const focusDesc = focus === 'new' ? 'nur Neuheiten' : focus === 'series' ? 'Serien ergänzen' : 'alle Motive';
+        const prompt = `Suche auf ulbricht.com, christian-ulbricht.de und bei deutschen Fachhändlern nach aktuell erhältlichen Christian-Ulbricht-Baumanhängern (${focusDesc}${cat ? ', Kategorie: ' + cat : ''}${queryText ? ', Suchbegriff: ' + queryText : ''}). Schlage KEINE dieser bereits vorhandenen oder gewünschten Motive vor: ${existingNames.join(', ')}. Gib ein JSON-Array mit maximal 8 Objekten zurück: {name, kategorie, serie, preis, url, begruendung}.`;
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            tools: [{ google_search: {} }],
-            generationConfig: {
-              responseMimeType: 'application/json'
-            }
+            tools: [{ google_search: {} }]
           })
         });
-        if (!res.ok) throw new Error('API-Fehler');
         const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
-        const items = JSON.parse(text);
-        if (!Array.isArray(items) || items.length === 0) {
-          statusEl.innerHTML = '<div class="alert-box warn">Keine neuen Vorschläge gefunden.</div>';
-          return;
-        }
-        statusEl.innerHTML = '';
-        resultsEl.innerHTML = items.slice(0, 8).map((it, idx) => {
-          const safeUrl = (it.quelle_url && String(it.quelle_url).startsWith('https://')) ? it.quelle_url : '';
-          return `
-            <div class="discover-card">
-              <div class="card-cat">${escapeHtml(it.kategorie || 'Sonstiges')}${it.serie ? ' · ' + escapeHtml(it.serie) : ''}</div>
-              <h4>${escapeHtml(it.name)}</h4>
-              <div class="discover-reason">${escapeHtml(it.begruendung || '')}</div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
-                <strong>${it.preis ? formatEuro(it.preis) : 'Preis k. A.'}</strong>
-                ${safeUrl ? `<a class="discover-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Quelle ↗</a>` : ''}
-              </div>
-              <button type="button" class="btn-secondary" style="margin-top:8px;width:100%;" data-add-wish-idx="${idx}">Auf Wunschliste</button>
-            </div>
-          `;
-        }).join('');
+        const candidate = data?.candidates?.[0];
+        const groundingUrls = new Set(
+          (candidate?.groundingMetadata?.groundingChunks || [])
+            .map(c => c?.web?.uri)
+            .filter(u => typeof u === 'string' && u.startsWith('https://'))
+        );
 
-        resultsEl.querySelectorAll('[data-add-wish-idx]').forEach(b => {
-          b.addEventListener('click', () => {
-            const picked = items[Number(b.dataset.addWishIdx)];
-            openFormModal(null, {
-              status: 'wunsch',
-              name: picked.name || '',
-              kategorie: CATEGORIES.includes(picked.kategorie) ? picked.kategorie : 'Sonstiges',
-              serie: picked.serie || '',
-              kaufpreis: picked.preis || ''
-            });
-          });
+        const rawText = (candidate?.content?.parts || []).map(p => p.text || '').join('
+');
+        const jsonMatch = rawText.match(/\[[\s\S]*\]/);
+        const parsed = jsonMatch ? JSON.parse(jsonMatch[0]) : [];
+
+        state.discoverItems = parsed.slice(0, 8).map((item) => {
+          const verifiedUrl = isSafeGroundingUrl(item.url, groundingUrls) ? item.url.trim() : '';
+          const fallbackSearchUrl = `https://www.google.com/search?q=${encodeURIComponent('Christian Ulbricht ' + (item.name || '') + ' Baumanhänger')}`;
+          return {
+            name: String(item.name || 'Baumanhänger'),
+            kategorie: CATEGORIES.includes(item.kategorie) ? item.kategorie : 'Sonstiges',
+            serie: String(item.serie || ''),
+            preis: String(item.preis || ''),
+            url: verifiedUrl,
+            searchUrl: fallbackSearchUrl,
+            begruendung: String(item.begruendung || '')
+          };
         });
-      } catch {
-        statusEl.innerHTML = '<div class="alert-box warn">Die Suche über Gemini ist aktuell nicht erreichbar. Prüfe ggf. deinen optionalen Gemini-API-Schlüssel in den Einstellungen.</div>';
+        renderDiscover();
+      } catch (err) {
+        showBanner('Suche fehlgeschlagen: ' + (err.message || 'Unbekannter Fehler'), true);
       } finally {
         btn.disabled = false;
+        btn.textContent = 'Vorschläge suchen';
       }
     }
 
-    /* =========================================================================
-       8. RENDERING (Sammlung, Wunschliste, Statistik, Modals)
-       ========================================================================= */
-    function renderAll() {
-      updateDatalists();
-      const sammlungCount = state.items.filter(i => i.status === 'sammlung').length;
-      const wunschCount = state.items.filter(i => i.status === 'wunsch').length;
-      document.getElementById('countSammlung').textContent = sammlungCount;
-      document.getElementById('countWunsch').textContent = wunschCount;
-
-      document.getElementById('viewCatalog').classList.toggle('hidden', !['sammlung', 'wunsch'].includes(state.activeTab));
-      document.getElementById('viewDiscover').classList.toggle('hidden', state.activeTab !== 'entdecken');
-      document.getElementById('viewStats').classList.toggle('hidden', state.activeTab !== 'statistik');
-
-      if (state.activeTab === 'sammlung' || state.activeTab === 'wunsch') {
-        renderCatalog();
-      } else if (state.activeTab === 'statistik') {
-        renderStats();
-      }
-    }
-
-    function updateDatalists() {
-      const series = [...new Set(state.items.map(i => i.serie).filter(Boolean))].sort();
-      const locs = [...new Set(state.items.map(i => i.aufbewahrungsort).filter(Boolean))].sort();
-      document.getElementById('seriesList').innerHTML = series.map(s => `<option value="${escapeHtml(s)}">`).join('');
-      document.getElementById('locationList').innerHTML = locs.map(l => `<option value="${escapeHtml(l)}">`).join('');
-    }
-
-    function renderCatalog() {
-      const isWish = state.activeTab === 'wunsch';
-      const baseItems = state.items.filter(i => i.status === (isWish ? 'wunsch' : 'sammlung'));
-
-      // KPIs
-      const motive = baseItems.length;
-      const stueck = baseItems.reduce((sum, i) => sum + (Number(i.anzahl) || 1), 0);
-      const preis = baseItems.reduce((sum, i) => sum + ((Number(i.kaufpreis) || 0) * (Number(i.anzahl) || 1)), 0);
-      document.getElementById('kpiMotive').textContent = motive;
-      document.getElementById('kpiStueck').textContent = stueck;
-      document.getElementById('kpiPreisLabel').textContent = isWish ? 'Würden kosten' : 'Kaufpreis gesamt';
-      document.getElementById('kpiPreis').textContent = formatEuro(preis);
-
-      // Kategorie-Chips
-      const catCounts = {};
-      CATEGORIES.forEach(c => { catCounts[c] = 0; });
-      baseItems.forEach(i => { catCounts[i.kategorie] = (catCounts[i.kategorie] || 0) + 1; });
-
-      const chipsEl = document.getElementById('categoryChips');
-      chipsEl.innerHTML = [`<button type="button" class="chip ${state.categoryFilter === 'Alle' ? 'active' : ''}" data-cat="Alle">Alle <span class="count">${baseItems.length}</span></button>`]
-        .concat(CATEGORIES.filter(c => catCounts[c] > 0 || state.categoryFilter === c).map(c =>
-          `<button type="button" class="chip ${state.categoryFilter === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)} <span class="count">${catCounts[c]}</span></button>`
-        )).join('');
-
-      chipsEl.querySelectorAll('[data-cat]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.categoryFilter = btn.dataset.cat;
-          renderCatalog();
-        });
-      });
-
-      // Filtern
-      const q = state.searchQuery.trim().toLowerCase();
-      let filtered = baseItems.filter(i => {
-        if (state.categoryFilter !== 'Alle' && i.kategorie !== state.categoryFilter) return false;
+    function renderDiscover() {
+      const cat = document.getElementById('discoverCategory').value;
+      const q = document.getElementById('discoverQuery').value.trim().toLowerCase();
+      const filtered = state.discoverItems.filter((item) => {
+        if (cat && item.kategorie !== cat) return false;
         if (!q) return true;
-        return [i.name, i.serie, i.artikelnummer, i.aufbewahrungsort, i.notizen]
-          .some(v => String(v || '').toLowerCase().includes(q));
+        return `${item.name} ${item.kategorie} ${item.serie} ${item.begruendung}`.toLowerCase().includes(q);
       });
 
-      // Sortieren
-      filtered.sort((a, b) => {
-        switch (state.sortBy) {
-          case 'name': return a.name.localeCompare(b.name, 'de');
-          case 'price_desc': return (Number(b.kaufpreis) || 0) - (Number(a.kaufpreis) || 0);
-          case 'price_asc': return (Number(a.kaufpreis) || 0) - (Number(b.kaufpreis) || 0);
-          case 'year': return (Number(b.erscheinungsjahr) || 0) - (Number(a.erscheinungsjahr) || 0);
-          default: return String(b.erstellt_am || b.id).localeCompare(String(a.erstellt_am || a.id));
-        }
-      });
-
-      const container = document.getElementById('catalogContainer');
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">
-          <h3>Keine Anhänger gefunden</h3>
-          <p>${baseItems.length === 0 ? 'Tippe oben auf „+ Anhänger erfassen“, um deinen ersten Eintrag anzulegen.' : 'Passe Suche oder Filter an.'}</p>
-        </div>`;
+      const container = document.getElementById('discoverResults');
+      if (!filtered.length) {
+        container.innerHTML = '<p class="muted">Noch keine passenden Vorschläge. Klicke auf „Vorschläge suchen“.</p>';
         return;
       }
 
-      if (state.viewMode === 'grid') {
-        container.innerHTML = `<div class="grid">${filtered.map(it => `
-          <button type="button" class="card" data-open-id="${escapeHtml(it.id)}">
-            <div class="card-media" data-foto-id="${escapeHtml(it.foto_id)}">
-              ${categoryPlaceholderSvg(it.kategorie)}
-              ${it.anzahl > 1 ? `<span class="badge-qty">${it.anzahl}×</span>` : ''}
-              ${it.am_baum ? `<span class="badge-tree">Am Baum</span>` : ''}
+      container.innerHTML = filtered.map((item, idx) => `
+        <div class="discover-card">
+          <div class="small muted">${escapeHtml(item.kategorie)}${item.serie ? ' · ' + escapeHtml(item.serie) : ''}</div>
+          <div class="card-title">${escapeHtml(item.name)}</div>
+          <div class="card-price">${escapeHtml(item.preis || 'Preis k. A.')}</div>
+          <div class="small">${escapeHtml(item.begruendung)}</div>
+          <div class="toolbar" style="margin-top:auto;margin-bottom:0">
+            ${item.url
+              ? `<a class="secondary-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Quelle</a>`
+              : `<a class="secondary-btn" href="${escapeHtml(item.searchUrl)}" target="_blank" rel="noopener noreferrer">Suche</a>`}
+            <button class="primary-btn" type="button" data-wish-idx="${idx}">Auf Wunschliste</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-wish-idx]').forEach((btn) => {
+        btn.onclick = async () => {
+          const item = filtered[Number(btn.dataset.wishIdx)];
+          const numericPrice = Number(String(item.preis || '').replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+          const newItem = {
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            status: 'wunsch',
+            name: item.name,
+            kategorie: item.kategorie,
+            serie: item.serie,
+            artikelnummer: '',
+            erscheinungsjahr: new Date().getFullYear(),
+            kaufpreis: numericPrice,
+            kaufdatum: '',
+            gekauft_bei: '',
+            anzahl: 1,
+            aufbewahrungsort: '',
+            zustand: 'Neuwertig',
+            originalverpackung: true,
+            am_baum: false,
+            notizen: item.url ? `Quelle: ${item.url}` : '',
+            foto_id: '',
+            geloescht: false
+          };
+          await saveItemToGoogle(newItem, true);
+          showBanner(`„${item.name}“ zur Wunschliste hinzugefügt.`, false);
+        };
+      });
+    }
+
+    function updateHeaderUI() {
+      const demoPill = document.getElementById('demoPill');
+      const userChip = document.getElementById('userChip');
+      const userLabel = document.getElementById('userLabel');
+      const authBtn = document.getElementById('authBtn');
+      const addBtn = document.getElementById('addBtn');
+
+      demoPill.classList.toggle('hidden', !state.isDemo);
+      if (state.auth.email || state.auth.name) {
+        userChip.classList.remove('hidden');
+        userLabel.textContent = state.auth.name || state.auth.email;
+        authBtn.textContent = 'Abmelden';
+      } else {
+        userChip.classList.add('hidden');
+        authBtn.textContent = 'Anmelden';
+      }
+      addBtn.classList.toggle('hidden', !state.canEdit && !state.isDemo);
+    }
+
+    function renderCatalog() {
+      const statusFilter = state.tab === 'wunsch' ? 'wunsch' : 'sammlung';
+      const baseList = state.items.filter(i => i.status === statusFilter);
+
+      const totalMotifs = baseList.length;
+      const totalPieces = baseList.reduce((s, i) => s + (Number(i.anzahl) || 1), 0);
+      const totalPrice = baseList.reduce((s, i) => s + (Number(i.kaufpreis) || 0) * (Number(i.anzahl) || 1), 0);
+
+      document.getElementById('kpiStrip').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Motive</div><div class="kpi-value">${totalMotifs}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Stück gesamt</div><div class="kpi-value">${totalPieces}</div></div>
+        <div class="kpi-card"><div class="kpi-label">${statusFilter === 'wunsch' ? 'Würden kosten' : 'Kaufpreis gesamt'}</div><div class="kpi-value">${totalPrice.toFixed(2)} &euro;</div></div>
+      `;
+
+      const chipsEl = document.getElementById('categoryChips');
+      const chipDefs = ['Alle', ...CATEGORIES];
+      chipsEl.innerHTML = chipDefs.map((cat) => {
+        const count = cat === 'Alle' ? baseList.length : baseList.filter(i => i.kategorie === cat).length;
+        const active = state.category === cat ? 'active' : '';
+        return `<button class="chip ${active}" type="button" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
+      }).join('');
+      chipsEl.querySelectorAll('.chip').forEach((c) => {
+        c.onclick = () => { state.category = c.dataset.cat; renderCatalog(); };
+      });
+
+      const q = state.search.trim().toLowerCase();
+      let filtered = baseList.filter((i) => {
+        if (state.category !== 'Alle' && i.kategorie !== state.category) return false;
+        if (!q) return true;
+        return `${i.name} ${i.serie} ${i.artikelnummer} ${i.aufbewahrungsort} ${i.notizen}`.toLowerCase().includes(q);
+      });
+
+      if (state.sort === 'name_asc') filtered.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+      else if (state.sort === 'price_desc') filtered.sort((a, b) => (b.kaufpreis || 0) - (a.kaufpreis || 0));
+      else if (state.sort === 'price_asc') filtered.sort((a, b) => (a.kaufpreis || 0) - (b.kaufpreis || 0));
+      else if (state.sort === 'year_desc') filtered.sort((a, b) => (b.erscheinungsjahr || 0) - (a.erscheinungsjahr || 0));
+
+      const container = document.getElementById('catalogContainer');
+      if (!filtered.length) {
+        container.innerHTML = '<p class="muted">Keine Einträge gefunden.</p>';
+        return;
+      }
+
+      if (state.viewMode === 'list') {
+        container.innerHTML = `<div class="list-view">${filtered.map(item => `
+          <div class="list-row" data-id="${escapeHtml(item.id)}">
+            <img class="list-thumb" id="img_${escapeHtml(item.id)}" src="${placeholderSvg(item.kategorie)}" alt="" />
+            <div style="flex:1;min-width:0">
+              <div class="card-title">${escapeHtml(item.name)} ${item.anzahl > 1 ? `<span class="demo-pill">${item.anzahl}&times;</span>` : ''}</div>
+              <div class="card-meta">${escapeHtml(item.kategorie)}${item.serie ? ' &middot; ' + escapeHtml(item.serie) : ''}</div>
             </div>
-            <div class="card-body">
-              <div class="card-cat">${escapeHtml(it.kategorie)}</div>
-              <h3 class="card-title">${escapeHtml(it.name)}</h3>
-              <div class="card-meta">
-                <span>${escapeHtml(it.serie || it.erscheinungsjahr || '')}</span>
-                <span class="card-price">${it.kaufpreis ? formatEuro(it.kaufpreis) : '—'}</span>
-              </div>
-            </div>
-          </button>
+            <div class="card-price">${Number(item.kaufpreis || 0).toFixed(2)} &euro;</div>
+          </div>
         `).join('')}</div>`;
       } else {
-        container.innerHTML = `<div class="list-view">${filtered.map(it => `
-          <button type="button" class="list-row" data-open-id="${escapeHtml(it.id)}">
-            <div class="list-thumb" data-foto-id="${escapeHtml(it.foto_id)}">${categoryPlaceholderSvg(it.kategorie)}</div>
-            <div class="list-info">
-              <div class="list-title">${escapeHtml(it.name)}</div>
-              <div class="list-sub">${escapeHtml(it.kategorie)}${it.serie ? ' · ' + escapeHtml(it.serie) : ''}${it.aufbewahrungsort ? ' · ' + escapeHtml(it.aufbewahrungsort) : ''}</div>
-            </div>
-            <div class="list-right">
-              <div class="list-price">${it.kaufpreis ? formatEuro(it.kaufpreis) : '—'}</div>
-              <div class="list-qty">${it.anzahl > 1 ? it.anzahl + '×' : ''}${it.am_baum ? ' · Am Baum' : ''}</div>
+        container.innerHTML = `<div class="catalog-grid">${filtered.map(item => `
+          <button class="card" type="button" data-id="${escapeHtml(item.id)}">
+            ${item.anzahl > 1 ? `<span class="qty-badge">${item.anzahl}&times;</span>` : ''}
+            <div class="card-media"><img id="img_${escapeHtml(item.id)}" src="${placeholderSvg(item.kategorie)}" alt="${escapeHtml(item.name)}" /></div>
+            <div class="card-body">
+              <div class="card-title">${escapeHtml(item.name)}</div>
+              <div class="card-meta">${escapeHtml(item.kategorie)}${item.serie ? ' &middot; ' + escapeHtml(item.serie) : ''}</div>
+              <div class="card-price">${Number(item.kaufpreis || 0).toFixed(2)} &euro;</div>
             </div>
           </button>
         `).join('')}</div>`;
       }
 
-      container.querySelectorAll('[data-open-id]').forEach(el => {
-        el.addEventListener('click', () => openDetailModal(el.dataset.openId));
+      container.querySelectorAll('[data-id]').forEach((el) => {
+        el.onclick = () => openDetailModal(el.dataset.id);
       });
 
-      // Drive-Fotos asynchron nachladen
-      container.querySelectorAll('[data-foto-id]').forEach(async (box) => {
-        const fid = box.dataset.fotoId;
-        if (!fid) return;
-        const url = await loadPhotoBlobUrl(fid);
-        if (url && box.isConnected) {
-          const badges = box.querySelectorAll('.badge-qty, .badge-tree');
-          const img = document.createElement('img');
-          img.src = url;
-          img.alt = '';
-          box.innerHTML = '';
-          box.appendChild(img);
-          badges.forEach(b => box.appendChild(b));
-        }
+      filtered.forEach(async (item) => {
+        const url = await getPhotoUrl(item.foto_id, item.kategorie);
+        const img = document.getElementById(`img_${item.id}`);
+        if (img) img.src = url;
       });
     }
 
     function renderStats() {
-      const own = state.items.filter(i => i.status === 'sammlung');
-      const wish = state.items.filter(i => i.status === 'wunsch');
-      const totalStueck = own.reduce((s, i) => s + (Number(i.anzahl) || 1), 0);
-      const totalPreis = own.reduce((s, i) => s + (Number(i.kaufpreis) || 0) * (Number(i.anzahl) || 1), 0);
-      const avg = totalStueck > 0 ? totalPreis / totalStueck : 0;
-      const amBaum = own.filter(i => i.am_baum).reduce((s, i) => s + (Number(i.anzahl) || 1), 0);
+      const owned = state.items.filter(i => i.status === 'sammlung');
+      const motifs = owned.length;
+      const pieces = owned.reduce((s, i) => s + (Number(i.anzahl) || 1), 0);
+      const totalSpent = owned.reduce((s, i) => s + (Number(i.kaufpreis) || 0) * (Number(i.anzahl) || 1), 0);
+      const avgPiece = pieces ? totalSpent / pieces : 0;
+      const onTree = owned.filter(i => i.am_baum).reduce((s, i) => s + (Number(i.anzahl) || 1), 0);
 
       document.getElementById('statsKpis').innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Motive</div><div class="kpi-value">${own.length}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Stück</div><div class="kpi-value">${totalStueck}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Kaufpreis gesamt</div><div class="kpi-value">${formatEuro(totalPreis)}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Ø pro Stück</div><div class="kpi-value">${formatEuro(avg)}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Dieses Jahr am Baum</div><div class="kpi-value" style="color:var(--green)">${amBaum}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Motive</div><div class="kpi-value">${motifs}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Stück</div><div class="kpi-value">${pieces}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Kaufpreis gesamt</div><div class="kpi-value">${totalSpent.toFixed(2)} &euro;</div></div>
+        <div class="kpi-card"><div class="kpi-label">&Oslash; pro Stück</div><div class="kpi-value">${avgPiece.toFixed(2)} &euro;</div></div>
+        <div class="kpi-card"><div class="kpi-label">Dieses Jahr am Baum</div><div class="kpi-value">${onTree}</div></div>
       `;
 
-      const renderBars = (elId, mapObj, suffix = '', isRed = false) => {
-        const entries = Object.entries(mapObj).sort((a, b) => b[1] - a[1]);
+      const renderBars = (targetId, map, suffix) => {
+        const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
         const max = Math.max(1, ...entries.map(e => e[1]));
-        const el = document.getElementById(elId);
-        if (entries.length === 0) {
-          el.innerHTML = '<div class="field-hint">Noch keine Daten</div>';
-          return;
-        }
-        el.innerHTML = entries.map(([label, val]) => `
+        document.getElementById(targetId).innerHTML = entries.length ? entries.map(([k, v]) => `
           <div class="bar-row">
-            <div class="bar-label-row">
-              <span>${escapeHtml(label)}</span>
-              <span>${suffix === '€' ? formatEuro(val) : val + suffix}</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill ${isRed ? 'red' : ''}" style="width:${(val / max) * 100}%"></div>
-            </div>
+            <div class="bar-label"><span>${escapeHtml(k)}</span><strong>${typeof v === 'number' && suffix === ' €' ? v.toFixed(2) : v}${suffix}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(v / max) * 100}%"></div></div>
           </div>
-        `).join('');
+        `).join('') : '<p class="muted small">Keine Daten</p>';
       };
 
-      const catMap = {};
-      const yearMap = {};
-      const locMap = {};
-      own.forEach(i => {
+      const byCat = {};
+      const byYear = {};
+      const byLoc = {};
+      owned.forEach((i) => {
         const qty = Number(i.anzahl) || 1;
-        catMap[i.kategorie] = (catMap[i.kategorie] || 0) + qty;
-        const yr = i.kaufdatum ? i.kaufdatum.slice(0, 4) : 'Unbekannt';
-        yearMap[yr] = (yearMap[yr] || 0) + (Number(i.kaufpreis) || 0) * qty;
+        byCat[i.kategorie] = (byCat[i.kategorie] || 0) + qty;
+        const yr = (i.kaufdatum || '').slice(0, 4) || 'Ohne Jahr';
+        byYear[yr] = (byYear[yr] || 0) + (Number(i.kaufpreis) || 0) * qty;
         const loc = i.aufbewahrungsort || 'Ohne Ort';
-        locMap[loc] = (locMap[loc] || 0) + qty;
+        byLoc[loc] = (byLoc[loc] || 0) + qty;
       });
 
-      renderBars('chartCategories', catMap, ' Stk.');
-      renderBars('chartYears', yearMap, '€', true);
-      renderBars('chartLocations', locMap, ' Stk.');
+      renderBars('statsByCategory', byCat, ' Stk.');
+      renderBars('statsByYear', byYear, ' €');
+      renderBars('statsByLocation', byLoc, ' Stk.');
 
-      // Serien-Fortschritt
       const seriesMap = {};
-      [...own, ...wish].forEach(i => {
+      state.items.forEach((i) => {
         if (!i.serie) return;
-        if (!seriesMap[i.serie]) seriesMap[i.serie] = { own: 0, wish: 0 };
-        if (i.status === 'sammlung') seriesMap[i.serie].own += 1;
+        if (!seriesMap[i.serie]) seriesMap[i.serie] = { owned: 0, wish: 0 };
+        if (i.status === 'sammlung') seriesMap[i.serie].owned += 1;
         else seriesMap[i.serie].wish += 1;
       });
-      const seriesEntries = Object.entries(seriesMap).sort((a, b) => (b[1].own + b[1].wish) - (a[1].own + a[1].wish));
-      document.getElementById('chartSeries').innerHTML = seriesEntries.length === 0
-        ? '<div class="field-hint">Keine Serien gepflegt</div>'
-        : seriesEntries.map(([name, c]) => `
-          <div class="series-progress-row">
-            <div>
-              <strong style="font-size:14px;">${escapeHtml(name)}</strong>
-              <div style="font-size:12px;color:var(--text-muted);">${c.own} besessen · ${c.wish} gewünscht</div>
-            </div>
-            <div class="series-dots">
-              ${'<span class="dot"></span>'.repeat(Math.min(c.own, 20))}
-              ${'<span class="dot wish"></span>'.repeat(Math.min(c.wish, 20))}
-            </div>
+
+      document.getElementById('statsBySeries').innerHTML = Object.entries(seriesMap).map(([s, d]) => `
+        <div class="bar-row">
+          <div class="bar-label"><span>${escapeHtml(s)}</span><span class="small muted">${d.owned} besitzt &middot; ${d.wish} gewünscht</span></div>
+          <div class="series-dots">
+            ${Array.from({ length: d.owned }).map(() => '<span class="dot dot-owned"></span>').join('')}
+            ${Array.from({ length: d.wish }).map(() => '<span class="dot dot-wish"></span>').join('')}
           </div>
-        `).join('');
+        </div>
+      `).join('') || '<p class="muted small">Keine Serien erfasst.</p>';
     }
 
-    /* =========================================================================
-       9. MODALS (Detail, Formular, Einstellungen)
-       ========================================================================= */
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-      document.body.style.overflow = 'hidden';
+    function openModal(html) {
+      const panel = document.getElementById('modalPanel');
+      panel.innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-      if (!document.querySelector('.modal-backdrop.open')) {
-        document.body.style.overflow = '';
-      }
-      state.pendingDeleteId = null;
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
     }
 
     async function openDetailModal(id) {
-      const it = state.items.find(x => x.id === id);
-      if (!it) return;
-      document.getElementById('detailTitle').textContent = it.name;
+      const item = state.items.find(x => x.id === id);
+      if (!item) return;
+      const imgUrl = await getPhotoUrl(item.foto_id, item.kategorie);
+      const canMutate = state.canEdit || state.isDemo;
 
-      const body = document.getElementById('detailBody');
-      body.innerHTML = `
-        <div class="detail-layout">
-          <div class="detail-img-wrap" id="detailImgWrap">${categoryPlaceholderSvg(it.kategorie)}</div>
-          <div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <span class="chip active" style="min-height:28px;font-size:12px;">${it.status === 'wunsch' ? 'Wunschliste' : 'In Sammlung'}</span>
-              ${it.am_baum ? '<span class="badge-tree" style="position:static;">Dieses Jahr am Baum</span>' : ''}
-            </div>
-            <div class="detail-specs">
-              <div class="spec-item"><div class="spec-label">Kategorie</div><div class="spec-val">${escapeHtml(it.kategorie)}</div></div>
-              <div class="spec-item"><div class="spec-label">Serie</div><div class="spec-val">${escapeHtml(it.serie || '—')}</div></div>
-              <div class="spec-item"><div class="spec-label">Artikelnummer</div><div class="spec-val">${escapeHtml(it.artikelnummer || '—')}</div></div>
-              <div class="spec-item"><div class="spec-label">Erscheinungsjahr</div><div class="spec-val">${escapeHtml(it.erscheinungsjahr || '—')}</div></div>
-              <div class="spec-item"><div class="spec-label">Kaufpreis</div><div class="spec-val">${it.kaufpreis ? formatEuro(it.kaufpreis) : '—'}</div></div>
-              <div class="spec-item"><div class="spec-label">Anzahl</div><div class="spec-val">${it.anzahl}×</div></div>
-              <div class="spec-item"><div class="spec-label">Kaufdatum</div><div class="spec-val">${escapeHtml(it.kaufdatum || '—')}</div></div>
-              <div class="spec-item"><div class="spec-label">Gekauft bei</div><div class="spec-val">${escapeHtml(it.gekauft_bei || '—')}</div></div>
-              <div class="spec-item"><div class="spec-label">Aufbewahrungsort</div><div class="spec-val">${escapeHtml(it.aufbewahrungsort || '—')}</div></div>
-              <div class="spec-item"><div class="spec-label">Zustand / OVP</div><div class="spec-val">${escapeHtml(it.zustand)} · ${it.originalverpackung ? 'mit OVP' : 'ohne OVP'}</div></div>
-            </div>
-            ${it.notizen ? `<div class="spec-item" style="margin-top:12px;"><div class="spec-label">Notizen</div><div class="spec-val" style="font-weight:500;">${escapeHtml(it.notizen)}</div></div>` : ''}
+      openModal(`
+        <div class="header-top" style="margin-bottom:16px">
+          <h2 style="margin:0">${escapeHtml(item.name)}</h2>
+          <button id="closeModalBtn" class="icon-btn" type="button">Schlie&szlig;en</button>
+        </div>
+        <img src="${imgUrl}" alt="" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-bottom:16px" />
+        <div class="form-grid form-grid-2 small" style="margin-bottom:18px">
+          <div><strong>Status:</strong> ${item.status === 'wunsch' ? 'Wunschliste' : 'Sammlung'}</div>
+          <div><strong>Kategorie:</strong> ${escapeHtml(item.kategorie)}</div>
+          <div><strong>Serie:</strong> ${escapeHtml(item.serie || '&ndash;')}</div>
+          <div><strong>Artikelnummer:</strong> ${escapeHtml(item.artikelnummer || '&ndash;')}</div>
+          <div><strong>Erscheinungsjahr:</strong> ${escapeHtml(item.erscheinungsjahr || '&ndash;')}</div>
+          <div><strong>Kaufpreis:</strong> ${Number(item.kaufpreis || 0).toFixed(2)} &euro;</div>
+          <div><strong>Kaufdatum:</strong> ${escapeHtml(item.kaufdatum || '&ndash;')}</div>
+          <div><strong>Gekauft bei:</strong> ${escapeHtml(item.gekauft_bei || '&ndash;')}</div>
+          <div><strong>Anzahl:</strong> ${item.anzahl}</div>
+          <div><strong>Aufbewahrungsort:</strong> ${escapeHtml(item.aufbewahrungsort || '&ndash;')}</div>
+          <div><strong>Zustand:</strong> ${escapeHtml(item.zustand)}</div>
+          <div><strong>Originalverpackung:</strong> ${item.originalverpackung ? 'Ja' : 'Nein'}</div>
+          <div><strong>Dieses Jahr am Baum:</strong> ${item.am_baum ? 'Ja' : 'Nein'}</div>
+        </div>
+        ${item.notizen ? `<p class="small"><strong>Notizen:</strong> ${escapeHtml(item.notizen)}</p>` : ''}
+        <div id="confirmDeleteBox" class="banner banner-error hidden">
+          <span>Diesen Anh&auml;nger wirklich l&ouml;schen?</span>
+          <div class="header-actions">
+            <button id="confirmDeleteYes" class="primary-btn" type="button">Ja, l&ouml;schen</button>
+            <button id="confirmDeleteNo" class="secondary-btn" type="button">Abbrechen</button>
           </div>
         </div>
-        <div id="deleteConfirmArea" class="hidden" style="margin-top:18px;"></div>
-      `;
+        <div class="toolbar">
+          ${item.status === 'wunsch' && canMutate ? '<button id="buyNowBtn" class="primary-btn" type="button">Gekauft &ndash; in Sammlung &uuml;bernehmen</button>' : ''}
+          ${canMutate ? '<button id="editItemBtn" class="secondary-btn" type="button">Bearbeiten</button>' : ''}
+          ${canMutate ? '<button id="deleteItemBtn" class="secondary-btn danger-text" type="button">L&ouml;schen</button>' : ''}
+        </div>
+      `);
 
-      const footer = document.getElementById('detailFooter');
-      if (state.canEdit || state.demoMode) {
-        footer.innerHTML = `
-          ${it.status === 'wunsch' ? `<button type="button" class="btn-green" id="btnBuyWish">Gekauft – in Sammlung übernehmen</button>` : ''}
-          <button type="button" class="btn-secondary" id="btnDetailDelete">Löschen</button>
-          <button type="button" class="btn-primary" id="btnDetailEdit">Bearbeiten</button>
-        `;
-        document.getElementById('btnDetailEdit').addEventListener('click', () => {
-          closeModal('modalDetail');
-          openFormModal(it);
-        });
-        document.getElementById('btnDetailDelete').addEventListener('click', () => {
-          const area = document.getElementById('deleteConfirmArea');
-          area.classList.remove('hidden');
-          area.innerHTML = `<div class="alert-box error" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-            <span>„${escapeHtml(it.name)}“ wirklich aus der Liste entfernen?</span>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="btn-secondary" id="btnCancelDel">Abbrechen</button>
-              <button type="button" class="btn-primary" id="btnConfirmDel">Endgültig löschen</button>
-            </div>
-          </div>`;
-          document.getElementById('btnCancelDel').addEventListener('click', () => area.classList.add('hidden'));
-          document.getElementById('btnConfirmDel').addEventListener('click', async () => {
-            await handleDeleteItem(it);
-          });
-        });
-        if (it.status === 'wunsch') {
-          document.getElementById('btnBuyWish').addEventListener('click', async () => {
-            const today = new Date().toISOString().slice(0, 10);
-            const updated = { ...it, status: 'sammlung', kaufdatum: today, geaendert_am: new Date().toISOString(), geaendert_von: state.userEmail };
-            await handleSaveObject(updated, false);
-            closeModal('modalDetail');
-          });
-        }
-      } else {
-        footer.innerHTML = `<button type="button" class="btn-secondary" data-close-modal="modalDetail">Schließen</button>`;
-        footer.querySelector('[data-close-modal]').addEventListener('click', () => closeModal('modalDetail'));
-      }
-
-      openModal('modalDetail');
-
-      if (it.foto_id) {
-        const url = await loadPhotoBlobUrl(it.foto_id);
-        const wrap = document.getElementById('detailImgWrap');
-        if (url && wrap && wrap.isConnected) {
-          wrap.innerHTML = `<img src="${url}" alt="${escapeHtml(it.name)}" />`;
-        }
-      }
-    }
-
-    function openFormModal(item = null, preset = null) {
-      state.selectedFile = null;
-      state.photoRemoved = false;
-      document.getElementById('aiPhotoStatus').classList.add('hidden');
-      document.getElementById('duplicateWarn').classList.add('hidden');
-
-      const data = item || preset || {};
-      document.getElementById('formModalTitle').textContent = item ? 'Anhänger bearbeiten' : 'Anhänger erfassen';
-      document.getElementById('f_id').value = item ? item.id : '';
-      document.getElementById('f_foto_id').value = item ? item.foto_id : '';
-      setFormStatus(data.status === 'wunsch' ? 'wunsch' : (state.activeTab === 'wunsch' && !item ? 'wunsch' : 'sammlung'));
-
-      document.getElementById('f_name').value = data.name || '';
-      document.getElementById('f_kategorie').value = data.kategorie || CATEGORIES[0];
-      document.getElementById('f_serie').value = data.serie || '';
-      document.getElementById('f_artikelnummer').value = data.artikelnummer || '';
-      document.getElementById('f_erscheinungsjahr').value = data.erscheinungsjahr || '';
-      document.getElementById('f_kaufpreis').value = data.kaufpreis !== undefined ? data.kaufpreis : '';
-      document.getElementById('f_anzahl').value = data.anzahl || 1;
-      document.getElementById('f_kaufdatum').value = data.kaufdatum || '';
-      document.getElementById('f_gekauft_bei').value = data.gekauft_bei || '';
-      document.getElementById('f_aufbewahrungsort').value = data.aufbewahrungsort || '';
-      document.getElementById('f_zustand').value = data.zustand || 'Neuwertig';
-      document.getElementById('f_ovp').checked = Boolean(data.originalverpackung);
-      document.getElementById('f_am_baum').checked = Boolean(data.am_baum);
-      document.getElementById('f_notizen').value = data.notizen || '';
-
-      const preview = document.getElementById('photoPreviewBox');
-      const removeBtn = document.getElementById('btnRemovePhoto');
-      preview.innerHTML = '<span class="field-hint">Noch kein Foto ausgewählt</span>';
-      removeBtn.classList.add('hidden');
-      if (item && item.foto_id) {
-        loadPhotoBlobUrl(item.foto_id).then(url => {
-          if (url) {
-            preview.innerHTML = `<img src="${url}" alt="Vorschau" />`;
-            removeBtn.classList.remove('hidden');
-          }
-        });
-      }
-
-      openModal('modalForm');
-    }
-
-    function setFormStatus(status) {
-      state.formStatus = status;
-      document.getElementById('segSammlung').classList.toggle('active', status === 'sammlung');
-      document.getElementById('segWunsch').classList.toggle('active', status === 'wunsch');
-    }
-
-    function checkDuplicateName() {
-      const name = document.getElementById('f_name').value.trim().toLowerCase();
-      const currentId = document.getElementById('f_id').value;
-      const warn = document.getElementById('duplicateWarn');
-      if (!name) {
-        warn.classList.add('hidden');
-        return;
-      }
-      const dup = state.items.find(i => i.id !== currentId && i.name.trim().toLowerCase() === name);
-      if (dup) {
-        warn.classList.remove('hidden');
-        warn.textContent = `Hinweis: Ein Anhänger namens „${dup.name}“ existiert bereits (${dup.status === 'wunsch' ? 'Wunschliste' : 'Sammlung'}).`;
-      } else {
-        warn.classList.add('hidden');
-      }
-    }
-
-    async function handleSaveObject(obj, isNew) {
-      if (state.demoMode) {
-        if (isNew) state.items.unshift(obj);
-        else {
-          const idx = state.items.findIndex(i => i.id === obj.id);
-          if (idx !== -1) state.items[idx] = obj;
-        }
-        renderAll();
-        showToast('Im Demo-Modus lokal übernommen (nicht gespeichert).');
-        return;
-      }
-      try {
-        if (isNew) await appendItem(obj);
-        else await updateItemByFreshId(obj);
-        await loadItems();
-        showToast(isNew ? 'Anhänger gespeichert.' : 'Änderungen gespeichert.');
-      } catch (err) {
-        showToast(err.message || 'Fehler beim Speichern.', true);
-      }
-    }
-
-    async function handleDeleteItem(it) {
-      const deletedObj = { ...it, geloescht: true, geaendert_am: new Date().toISOString(), geaendert_von: state.userEmail };
-      if (state.demoMode) {
-        state.items = state.items.filter(i => i.id !== it.id);
-        closeModal('modalDetail');
-        renderAll();
-        showToast('Im Demo-Modus entfernt.');
-        return;
-      }
-      try {
-        await updateItemByFreshId(deletedObj);
-        closeModal('modalDetail');
-        await loadItems();
-        showToast('Eintrag gelöscht.');
-      } catch (err) {
-        showToast(err.message || 'Fehler beim Löschen.', true);
-      }
-    }
-
-    /* =========================================================================
-       10. CSV EXPORT
-       ========================================================================= */
-    function buildCsv() {
-      const escapeCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = [HEADERS.join(';')];
-      state.items.forEach(it => {
-        lines.push(HEADERS.map(h => escapeCsv(it[h])).join(';'));
+      document.getElementById('closeModalBtn').onclick = closeModal;
+      document.getElementById('editItemBtn')?.addEventListener('click', () => openFormModal(item));
+      document.getElementById('buyNowBtn')?.addEventListener('click', async () => {
+        const updated = Object.assign({}, item, { status: 'sammlung', kaufdatum: new Date().toISOString().slice(0, 10) });
+        await saveItemToGoogle(updated, false);
+        closeModal();
       });
-      return lines.join('\r\n');
+      document.getElementById('deleteItemBtn')?.addEventListener('click', () => {
+        document.getElementById('confirmDeleteBox').classList.remove('hidden');
+      });
+      document.getElementById('confirmDeleteNo')?.addEventListener('click', () => {
+        document.getElementById('confirmDeleteBox').classList.add('hidden');
+      });
+      document.getElementById('confirmDeleteYes')?.addEventListener('click', async () => {
+        const deleted = Object.assign({}, item, { geloescht: true });
+        await saveItemToGoogle(deleted, false);
+        closeModal();
+      });
     }
 
-    function copyCsv() {
-      const csv = buildCsv();
-      const ta = document.createElement('textarea');
-      ta.value = csv;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      showToast('CSV in Zwischenablage kopiert.');
+    function openFormModal(existing = null) {
+      const isNew = !existing;
+      const item = existing || {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        status: state.tab === 'wunsch' ? 'wunsch' : 'sammlung',
+        name: '',
+        kategorie: 'Engel',
+        serie: '',
+        artikelnummer: '',
+        erscheinungsjahr: '',
+        kaufpreis: 0,
+        kaufdatum: '',
+        gekauft_bei: '',
+        anzahl: 1,
+        aufbewahrungsort: '',
+        zustand: 'Neuwertig',
+        originalverpackung: true,
+        am_baum: false,
+        notizen: '',
+        foto_id: '',
+        geloescht: false
+      };
+
+      const seriesList = Array.from(new Set(state.items.map(i => i.serie).filter(Boolean)));
+      const locList = Array.from(new Set(state.items.map(i => i.aufbewahrungsort).filter(Boolean)));
+
+      openModal(`
+        <div class="header-top" style="margin-bottom:16px">
+          <h2 style="margin:0">${isNew ? 'Anhänger erfassen' : 'Anhänger bearbeiten'}</h2>
+          <button id="closeModalBtn" class="icon-btn" type="button">Schlie&szlig;en</button>
+        </div>
+        <form id="itemForm" class="form-grid">
+          <div class="field">
+            <label>Status</label>
+            <select name="status" class="select-input">
+              <option value="sammlung" ${item.status === 'sammlung' ? 'selected' : ''}>In meiner Sammlung</option>
+              <option value="wunsch" ${item.status === 'wunsch' ? 'selected' : ''}>Auf der Wunschliste</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Foto aufnehmen oder aus Galerie w&auml;hlen</label>
+            <input id="photoInput" type="file" accept="image/*" capture="environment" class="text-input" />
+            <div id="aiStatus" class="small muted"></div>
+          </div>
+          <div class="field">
+            <label>Name *</label>
+            <input name="name" class="text-input" required value="${escapeHtml(item.name)}" />
+            <div id="dupWarning" class="small danger-text hidden">Hinweis: Ein Anhänger mit diesem Namen existiert bereits.</div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label>Kategorie</label>
+              <select name="kategorie" class="select-input">
+                ${CATEGORIES.map(c => `<option value="${escapeHtml(c)}" ${item.kategorie === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>Serie</label>
+              <input name="serie" list="seriesDatalist" class="text-input" value="${escapeHtml(item.serie)}" />
+              <datalist id="seriesDatalist">${seriesList.map(s => `<option value="${escapeHtml(s)}"></option>`).join('')}</datalist>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field"><label>Artikelnummer</label><input name="artikelnummer" class="text-input" value="${escapeHtml(item.artikelnummer)}" /></div>
+            <div class="field"><label>Erscheinungsjahr</label><input name="erscheinungsjahr" type="number" class="text-input" value="${escapeHtml(item.erscheinungsjahr)}" /></div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field"><label>Kaufpreis (&euro;)</label><input name="kaufpreis" type="number" step="0.01" class="text-input" value="${item.kaufpreis}" /></div>
+            <div class="field"><label>Anzahl</label><input name="anzahl" type="number" min="1" class="text-input" value="${item.anzahl}" /></div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field"><label>Kaufdatum</label><input name="kaufdatum" type="date" class="text-input" value="${escapeHtml(item.kaufdatum)}" /></div>
+            <div class="field"><label>Gekauft bei</label><input name="gekauft_bei" class="text-input" value="${escapeHtml(item.gekauft_bei)}" /></div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label>Aufbewahrungsort</label>
+              <input name="aufbewahrungsort" list="locDatalist" class="text-input" value="${escapeHtml(item.aufbewahrungsort)}" />
+              <datalist id="locDatalist">${locList.map(l => `<option value="${escapeHtml(l)}"></option>`).join('')}</datalist>
+            </div>
+            <div class="field">
+              <label>Zustand</label>
+              <select name="zustand" class="select-input">
+                ${['Neuwertig', 'Gut', 'Gebraucht', 'Beschädigt'].map(z => `<option value="${z}" ${item.zustand === z ? 'selected' : ''}>${z}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2 small">
+            <label><input type="checkbox" name="originalverpackung" ${item.originalverpackung ? 'checked' : ''} /> Originalverpackung</label>
+            <label><input type="checkbox" name="am_baum" ${item.am_baum ? 'checked' : ''} /> Dieses Jahr am Baum</label>
+          </div>
+          <div class="field"><label>Notizen</label><textarea name="notizen" rows="3" class="textarea-input">${escapeHtml(item.notizen)}</textarea></div>
+          <button class="primary-btn" type="submit">Speichern</button>
+        </form>
+      `);
+
+      document.getElementById('closeModalBtn').onclick = closeModal;
+      const form = document.getElementById('itemForm');
+      const nameInput = form.elements.name;
+      const checkDup = () => {
+        const val = nameInput.value.trim().toLowerCase();
+        const exists = val && state.items.some(i => i.id !== item.id && i.name.trim().toLowerCase() === val);
+        document.getElementById('dupWarning').classList.toggle('hidden', !exists);
+      };
+      nameInput.addEventListener('input', checkDup);
+      checkDup();
+
+      let pendingUpload = null;
+      document.getElementById('photoInput').onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        document.getElementById('aiStatus').textContent = 'Verkleinere Foto &amp; prüfe KI-Erkennung…';
+        const resized = await resizePhoto(file);
+        pendingUpload = resized;
+        const ai = await recognizePhotoWithGemini(resized.base64);
+        if (ai) {
+          if (ai.name && !form.elements.name.value) form.elements.name.value = ai.name;
+          if (ai.kategorie && CATEGORIES.includes(ai.kategorie)) form.elements.kategorie.value = ai.kategorie;
+          if (ai.serie) form.elements.serie.value = ai.serie;
+          if (ai.artikelnummer) form.elements.artikelnummer.value = ai.artikelnummer;
+          document.getElementById('aiStatus').textContent = `KI-Vorschlag übernommen (Sicherheit: ${ai.sicherheit || 'k. A.'}). Bitte prüfen.`;
+          checkDup();
+        } else {
+          document.getElementById('aiStatus').textContent = 'Foto bereit zum Hochladen.';
+        }
+      };
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const nextItem = Object.assign({}, item, {
+          status: form.elements.status.value,
+          name: form.elements.name.value.trim(),
+          kategorie: form.elements.kategorie.value,
+          serie: form.elements.serie.value.trim(),
+          artikelnummer: form.elements.artikelnummer.value.trim(),
+          erscheinungsjahr: form.elements.erscheinungsjahr.value ? Number(form.elements.erscheinungsjahr.value) : '',
+          kaufpreis: Number(form.elements.kaufpreis.value || 0),
+          anzahl: Math.max(1, Number(form.elements.anzahl.value || 1)),
+          kaufdatum: form.elements.kaufdatum.value,
+          gekauft_bei: form.elements.gekauft_bei.value.trim(),
+          aufbewahrungsort: form.elements.aufbewahrungsort.value.trim(),
+          zustand: form.elements.zustand.value,
+          originalverpackung: form.elements.originalverpackung.checked,
+          am_baum: form.elements.am_baum.checked,
+          notizen: form.elements.notizen.value.trim()
+        });
+
+        if (pendingUpload && !state.isDemo) {
+          const safeName = nextItem.name.replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 40) || 'foto';
+          nextItem.foto_id = await uploadPhotoToDrive(pendingUpload.blob, `${nextItem.id}_${safeName}.jpg`);
+        }
+
+        await saveItemToGoogle(nextItem, isNew);
+        closeModal();
+      };
     }
 
-    function downloadCsv() {
-      const blob = new Blob([buildCsv()], { type: 'text/csv;charset=utf-8;' });
+    function openSettingsModal() {
+      const s = state.settings;
+      openModal(`
+        <div class="header-top" style="margin-bottom:16px">
+          <h2 style="margin:0">Einstellungen</h2>
+          <button id="closeModalBtn" class="icon-btn" type="button">Schlie&szlig;en</button>
+        </div>
+        <form id="settingsForm" class="form-grid">
+          <div class="field"><label>OAuth-Client-ID</label><input name="clientId" class="text-input" value="${escapeHtml(s.clientId)}" /></div>
+          <div class="field"><label>Google-Tabelle (ID oder URL)</label><input name="spreadsheetId" class="text-input" value="${escapeHtml(s.spreadsheetId)}" /></div>
+          <div class="field"><label>Google-Drive-Ordner (ID oder URL)</label><input name="folderId" class="text-input" value="${escapeHtml(s.folderId)}" /></div>
+          <div class="field"><label>Gemini-API-Schl&uuml;ssel (optional, f&uuml;r KI &amp; Entdecken)</label><input name="geminiApiKey" type="password" class="text-input" value="${escapeHtml(s.geminiApiKey)}" /></div>
+          <div class="toolbar">
+            <button class="primary-btn" type="submit">Speichern</button>
+            <button id="demoBtn" class="secondary-btn" type="button">Demo-Modus starten</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('closeModalBtn').onclick = closeModal;
+      document.getElementById('demoBtn').onclick = () => {
+        state.isDemo = true;
+        state.canEdit = true;
+        state.items = DEMO_ITEMS.slice();
+        updateHeaderUI();
+        render();
+        closeModal();
+      };
+      document.getElementById('settingsForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target.elements;
+        saveSettings({
+          clientId: f.clientId.value.trim(),
+          spreadsheetId: f.spreadsheetId.value.trim(),
+          folderId: f.folderId.value.trim(),
+          geminiApiKey: f.geminiApiKey.value.trim()
+        });
+        closeModal();
+        if (state.settings.clientId) {
+          state.isDemo = false;
+          requestAuth('');
+        }
+      };
+    }
+
+    function exportCsv() {
+      const cols = ['id', 'status', 'name', 'kategorie', 'serie', 'artikelnummer', 'erscheinungsjahr', 'kaufpreis', 'kaufdatum', 'gekauft_bei', 'anzahl', 'aufbewahrungsort', 'zustand', 'originalverpackung', 'am_baum', 'notizen'];
+      const lines = [cols.join(';')];
+      state.items.forEach((i) => {
+        lines.push(cols.map(c => `"${String(i[c] ?? '').replace(/"/g, '""')}"`).join(';'));
+      });
+      const csv = lines.join('
+');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ulbricht-baumanhaenger-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = 'ulbricht-sammlung.csv';
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    /* =========================================================================
-       11. INITIALISIERUNG & EVENT LISTENER
-       ========================================================================= */
-    window.addEventListener('DOMContentLoaded', async () => {
-      state.db = await initIdb();
+    function render() {
+      updateHeaderUI();
+      const isDiscover = state.tab === 'entdecken';
+      const isStats = state.tab === 'statistik';
+      document.getElementById('viewCatalog').classList.toggle('hidden', isDiscover || isStats);
+      document.getElementById('viewDiscover').classList.toggle('hidden', !isDiscover);
+      document.getElementById('viewStats').classList.toggle('hidden', !isStats);
 
-      // Kategorien-Select befüllen
-      document.getElementById('f_kategorie').innerHTML = CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (isDiscover) renderDiscover();
+      else if (isStats) renderStats();
+      else renderCatalog();
+    }
 
-      // Einstellungen laden
-      document.getElementById('cfg_clientId').value = state.config.clientId || '';
-      document.getElementById('cfg_sheetId').value = state.config.sheetId || '';
-      document.getElementById('cfg_folderId').value = state.config.folderId || '';
-      document.getElementById('cfg_geminiKey').value = state.config.geminiKey || '';
-
-      // Tabs
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+    function bindEvents() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.onclick = () => {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          state.activeTab = btn.dataset.tab;
-          state.categoryFilter = 'Alle';
-          renderAll();
-        });
-      });
-
-      // Suche, Sortierung, Ansicht
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        renderCatalog();
-      });
-      document.getElementById('sortSelect').addEventListener('change', (e) => {
-        state.sortBy = e.target.value;
-        renderCatalog();
-      });
-      document.getElementById('btnViewGrid').addEventListener('click', () => {
-        state.viewMode = 'grid';
-        document.getElementById('btnViewGrid').classList.add('active');
-        document.getElementById('btnViewList').classList.remove('active');
-        renderCatalog();
-      });
-      document.getElementById('btnViewList').addEventListener('click', () => {
-        state.viewMode = 'list';
-        document.getElementById('btnViewList').classList.add('active');
-        document.getElementById('btnViewGrid').classList.remove('active');
-        renderCatalog();
-      });
-
-      // Header-Buttons
-      document.getElementById('btnAdd').addEventListener('click', () => openFormModal());
-      document.getElementById('btnRefresh').addEventListener('click', () => loadItems());
-      document.getElementById('btnOpenSettings').addEventListener('click', () => openModal('modalSettings'));
-      document.getElementById('btnExitDemoToSettings').addEventListener('click', () => openModal('modalSettings'));
-      document.getElementById('btnSignOut').addEventListener('click', signOut);
-
-      // Modal Close Buttons
-      document.querySelectorAll('[data-close-modal]').forEach(btn => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-      });
-
-      // Segmented Status
-      document.getElementById('segSammlung').addEventListener('click', () => setFormStatus('sammlung'));
-      document.getElementById('segWunsch').addEventListener('click', () => setFormStatus('wunsch'));
-      document.getElementById('f_name').addEventListener('input', checkDuplicateName);
-
-      // Foto-Auswahl
-      const onPhotoSelected = async (file) => {
-        if (!file) return;
-        try {
-          const resized = await resizeImageToJpegBlob(file, 1200, 0.85);
-          state.selectedFile = resized;
-          state.photoRemoved = false;
-          const url = URL.createObjectURL(resized);
-          document.getElementById('photoPreviewBox').innerHTML = `<img src="${url}" alt="Vorschau" />`;
-          document.getElementById('btnRemovePhoto').classList.remove('hidden');
-          recognizePhotoWithGemini(resized);
-        } catch (err) {
-          showToast(err.message, true);
-        }
-      };
-      document.getElementById('inputCamera').addEventListener('change', (e) => onPhotoSelected(e.target.files[0]));
-      document.getElementById('inputGallery').addEventListener('change', (e) => onPhotoSelected(e.target.files[0]));
-      document.getElementById('btnRemovePhoto').addEventListener('click', () => {
-        state.selectedFile = null;
-        state.photoRemoved = true;
-        document.getElementById('photoPreviewBox').innerHTML = '<span class="field-hint">Noch kein Foto ausgewählt</span>';
-        document.getElementById('btnRemovePhoto').classList.add('hidden');
-      });
-
-      // Formular Speichern
-      document.getElementById('itemForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name = document.getElementById('f_name').value.trim();
-        if (!name) {
-          showToast('Bitte einen Namen eingeben.', true);
-          return;
-        }
-        const saveBtn = document.getElementById('btnSaveItem');
-        saveBtn.disabled = true;
-
-        try {
-          const existingId = document.getElementById('f_id').value;
-          const isNew = !existingId;
-          const id = existingId || generateId();
-          let fotoId = state.photoRemoved ? '' : document.getElementById('f_foto_id').value;
-
-          if (state.selectedFile && !state.demoMode) {
-            const filename = `${id}_${sanitizeFilename(name)}.jpg`;
-            fotoId = await uploadPhotoToDrive(state.selectedFile, filename);
-            await idbSet(fotoId, state.selectedFile);
-            state.blobUrlCache.set(fotoId, URL.createObjectURL(state.selectedFile));
-          }
-
-          const now = new Date().toISOString();
-          const prev = state.items.find(i => i.id === id) || {};
-          const obj = {
-            id,
-            status: state.formStatus,
-            name,
-            kategorie: document.getElementById('f_kategorie').value,
-            serie: document.getElementById('f_serie').value.trim(),
-            artikelnummer: document.getElementById('f_artikelnummer').value.trim(),
-            erscheinungsjahr: document.getElementById('f_erscheinungsjahr').value ? Number(document.getElementById('f_erscheinungsjahr').value) : '',
-            kaufpreis: document.getElementById('f_kaufpreis').value ? Number(document.getElementById('f_kaufpreis').value) : 0,
-            kaufdatum: document.getElementById('f_kaufdatum').value,
-            gekauft_bei: document.getElementById('f_gekauft_bei').value.trim(),
-            anzahl: Math.max(1, Number(document.getElementById('f_anzahl').value) || 1),
-            aufbewahrungsort: document.getElementById('f_aufbewahrungsort').value.trim(),
-            zustand: document.getElementById('f_zustand').value,
-            originalverpackung: document.getElementById('f_ovp').checked,
-            am_baum: document.getElementById('f_am_baum').checked,
-            notizen: document.getElementById('f_notizen').value.trim(),
-            foto_id: fotoId,
-            erstellt_am: isNew ? now : (prev.erstellt_am || now),
-            erstellt_von: isNew ? (state.userEmail || 'demo') : (prev.erstellt_von || ''),
-            geaendert_am: now,
-            geaendert_von: state.userEmail || 'demo',
-            geloescht: false
-          };
-
-          await handleSaveObject(obj, isNew);
-          closeModal('modalForm');
-        } catch (err) {
-          showToast(err.message || 'Fehler beim Speichern.', true);
-        } finally {
-          saveBtn.disabled = false;
-        }
-      });
-
-      // Einstellungen speichern & anmelden
-      document.getElementById('btnSaveAndSignIn').addEventListener('click', () => {
-        const cfg = {
-          clientId: document.getElementById('cfg_clientId').value.trim(),
-          sheetId: extractGoogleId(document.getElementById('cfg_sheetId').value),
-          folderId: extractGoogleId(document.getElementById('cfg_folderId').value),
-          geminiKey: document.getElementById('cfg_geminiKey').value.trim()
+          state.tab = btn.dataset.tab;
+          state.category = 'Alle';
+          render();
         };
-        if (!cfg.clientId || !cfg.sheetId || !cfg.folderId) {
-          showToast('Bitte Client-ID, Tabellen-ID und Ordner-ID ausfüllen.', true);
-          return;
-        }
-        saveConfig(cfg);
-        closeModal('modalSettings');
-        requestSignIn('select_account');
       });
 
-      // Demo-Modus starten
-      const startDemo = () => {
-        state.demoMode = true;
-        state.items = DEMO_ITEMS.map(x => ({ ...x }));
-        state.canEdit = true;
-        document.getElementById('demoBanner').classList.remove('hidden');
-        document.getElementById('readonlyBadge').classList.add('hidden');
-        document.getElementById('btnAdd').classList.remove('hidden');
-        closeModal('modalSettings');
-        renderAll();
+      document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderCatalog(); };
+      document.getElementById('sortSelect').onchange = (e) => { state.sort = e.target.value; renderCatalog(); };
+      document.getElementById('viewToggleBtn').onclick = (e) => {
+        state.viewMode = state.viewMode === 'grid' ? 'list' : 'grid';
+        e.target.textContent = state.viewMode === 'grid' ? 'Liste' : 'Raster';
+        renderCatalog();
       };
-      document.getElementById('btnStartDemo').addEventListener('click', startDemo);
+      document.getElementById('exportCsvBtn').onclick = exportCsv;
+      document.getElementById('addBtn').onclick = () => openFormModal(null);
+      document.getElementById('settingsBtn').onclick = openSettingsModal;
+      document.getElementById('refreshBtn').onclick = () => { if (!state.isDemo) loadFromGoogle(); else render(); };
+      document.getElementById('authBtn').onclick = () => {
+        if (state.auth.accessToken) {
+          saveAuth({ accessToken: '', expiresAt: 0, email: '', name: '' });
+          state.isDemo = true;
+          state.items = DEMO_ITEMS.slice();
+          updateHeaderUI();
+          render();
+        } else {
+          requestAuth('consent');
+        }
+      };
+      document.getElementById('discoverSearchBtn').onclick = runDiscoverSearch;
+      document.getElementById('discoverCategory').onchange = renderDiscover;
+      document.getElementById('discoverQuery').oninput = renderDiscover;
 
-      // Entdecken
-      document.getElementById('discoverFocus').addEventListener('change', (e) => {
-        document.getElementById('discoverSeriesInput').classList.toggle('hidden', e.target.value !== 'series');
+      const discCat = document.getElementById('discoverCategory');
+      CATEGORIES.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        discCat.appendChild(opt);
       });
-      document.getElementById('btnSearchDiscover').addEventListener('click', runDiscoverSearch);
 
-      // CSV Export
-      document.getElementById('btnExportCsvCopy').addEventListener('click', copyCsv);
-      document.getElementById('btnExportCsvDownload').addEventListener('click', downloadCsv);
-
-      // Automatisch neu laden, wenn Tab wieder sichtbar wird
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && state.accessToken && !state.demoMode) {
-          loadItems();
+      document.addEventListener('visibilitychange', async () => {
+        if (document.visibilityState === 'visible' && !state.isDemo && state.settings.clientId) {
+          if (!hasValidToken()) {
+            await ensureToken(true);
+          }
+          if (state.auth.accessToken) {
+            await loadFromGoogle();
+          }
         }
       });
+    }
 
-      // Startzustand
-      if (state.config.clientId && state.config.sheetId && state.config.folderId) {
-        setTimeout(() => requestSignIn(''), 400);
-      } else {
-        startDemo();
-      }
-    });
+    bindEvents();
+    if (hasValidToken() && state.settings.spreadsheetId) {
+      state.isDemo = false;
+      state.items = [];
+      render();
+      loadFromGoogle();
+    } else {
+      state.items = DEMO_ITEMS.slice();
+      render();
+    }
   </script>
 </body>
 </html>
